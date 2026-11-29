@@ -1,11 +1,14 @@
 ﻿//The implementation is based on this article:http://rbarraza.com/html5-canvas-pageflip/
 //As the rbarraza.com website is not live anymore you can get an archived version from web archive 
 //or check an archived version that I uploaded on my website: https://dandarawy.com/html5-canvas-pageflip/
+// Geändert: Input.mousePosition → neues Input System
 
 using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
+
 public enum FlipMode
 {
     RightToLeft,
@@ -119,7 +122,7 @@ public class Book : MonoBehaviour {
         }
         else if (canvas.renderMode == RenderMode.WorldSpace)
         {
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
             Vector3 globalEBR = transform.TransformPoint(ebr);
             Vector3 globalEBL = transform.TransformPoint(ebl);
             Vector3 globalSt = transform.TransformPoint(st);
@@ -145,7 +148,7 @@ public class Book : MonoBehaviour {
     }
     public void UpdateBook()
     {
-        f = Vector3.Lerp(f, transformPoint(Input.mousePosition), Time.deltaTime * 10);
+        f = Vector3.Lerp(f, transformPoint(Mouse.current.position.ReadValue()), Time.deltaTime * 10);
         if (mode == FlipMode.RightToLeft)
             UpdateBookRTLToPoint(f);
         else
@@ -306,7 +309,7 @@ public class Book : MonoBehaviour {
     public void OnMouseDragRightPage()
     {
         if (interactable)
-        DragRightPageToPoint(transformPoint(Input.mousePosition));
+        DragRightPageToPoint(transformPoint(Mouse.current.position.ReadValue()));
         
     }
     public void DragLeftPageToPoint(Vector3 point)
@@ -340,7 +343,7 @@ public class Book : MonoBehaviour {
     public void OnMouseDragLeftPage()
     {
         if (interactable)
-        DragLeftPageToPoint(transformPoint(Input.mousePosition));
+        DragLeftPageToPoint(transformPoint(Mouse.current.position.ReadValue()));
         
     }
     public void OnMouseRelease()
