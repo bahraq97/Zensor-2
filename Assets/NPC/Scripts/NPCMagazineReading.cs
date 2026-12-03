@@ -23,6 +23,7 @@ public class NPCMagazineReading : MonoBehaviour
     /// <summary>Camera that looks at the 3D magazine. It is only enabled while reading.</summary>
     [Tooltip("Cinemachine camera pointing at the 3D magazine. Leave empty to open the magazine without a camera move.")]
     [SerializeField] private CinemachineCamera magazineCamera;
+	[SerializeField] private NPCAnimationController animationController;	
 
     /// <summary>Dialogue node shown after the magazine is closed.</summary>
     [Header("Dialogue")]
@@ -52,6 +53,11 @@ public class NPCMagazineReading : MonoBehaviour
     /// <summary>Prepares the magazine camera so it is inactive until reading starts.</summary>
     private void Awake()
     {
+        if (animationController == null)
+        {
+            animationController = GetComponent<NPCAnimationController>();
+        }
+        
         if (magazineCamera != null)
         {
             magazineCamera.Priority = MagazineCameraPriority;
@@ -89,6 +95,7 @@ public class NPCMagazineReading : MonoBehaviour
         }
 
         isReading = true;
+		animationController?.SetInteracting(false);
 
         suspendedWindow = NPCDialogueWindow.Instance;
         if (suspendedWindow != null)
@@ -144,6 +151,7 @@ public class NPCMagazineReading : MonoBehaviour
             magazineCamera.enabled = false;
 
         if (suspendedWindow != null)
+			animationController?.SetInteracting(true);
             suspendedWindow.ResumeConversation(returnNodeId);
 
         suspendedWindow = null;
