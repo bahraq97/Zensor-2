@@ -9,11 +9,15 @@ using System.Collections.Generic;
 /// The supported format is intentionally small:
 /// ::start begins the required first node, NPC: begins an NPC line, and &gt; begins a player choice.
 /// -&gt; nodeId links to another node, -&gt; end closes the conversation, and =&gt; external opens the linked dialogue asset.
+/// =&gt; event:name triggers a game event on the NPC's <see cref="NPCDialogueEvents"/> component, for example opening a magazine.
 /// Lines beginning with # or // are ignored. Other text is appended either to the current NPC response or to the node's main NPC line.
 /// If the same node ID appears more than once, the later node replaces the earlier entry in the parsed dictionary.
 /// </remarks>
 public static class NPCDialogueParser
 {
+    /// <summary>Prefix that marks a =&gt; line as a game event instead of an external dialogue.</summary>
+    private const string EventPrefix = "event:";
+
     /// <summary>Parses a complete dialogue text.</summary>
     /// <param name="rawText">The text stored in an <see cref="NPCDialogueScript"/>.</param>
     /// <returns>All parsed nodes, addressed by their node ID.</returns>
@@ -99,6 +103,9 @@ public static class NPCDialogueParser
             {
                 string target = line.Substring(2).Trim();
                 bool opensExternal = target == "external";
+                string eventName = target.StartsWith(EventPrefix)
+                    ? target.Substring(EventPrefix.Length).Trim()
+                    : null;
 
                 if (currentPlayerText != null)
                 {
@@ -108,12 +115,14 @@ public static class NPCDialogueParser
                         ref currentNpcResponse,
                         nextNodeId: null,
                         endsDialogue: false,
-                        opensExternalDialogue: opensExternal
+                        opensExternalDialogue: opensExternal,
+                        eventName: eventName
                     );
                 }
                 else
                 {
                     currentNode.opensExternalDialogue = opensExternal;
+                    currentNode.eventName = eventName;
                 }
 
                 continue;
@@ -168,24 +177,28 @@ public static class NPCDialogueParser
     /// <param name="nextNodeId">The optional ID of the next node.</param>
     /// <param name="endsDialogue">Whether the choice ends the dialogue.</param>
     /// <param name="opensExternalDialogue">Whether the choice opens the linked dialogue.</param>
+    /// <param name="eventName">The optional game event triggered by the choice.</param>
     private static void SavePendingChoice(
         NPCParsedDialogueNode node,
         ref string playerText,
         ref string npcResponse,
         string nextNodeId = null,
         bool endsDialogue = false,
-        bool opensExternalDialogue = false)
+        bool opensExternalDialogue = false,
+        string eventName = null)
     {
         if (node == null || string.IsNullOrWhiteSpace(playerText))
             return;
 
-        node.choices.Add(new NPCParsedDialogueChoice(
+        NPCParsedDialogueChoice choice = new NPCParsedDialogueChoice(
             playerText,
             npcResponse,
             nextNodeId,
             endsDialogue,
             opensExternalDialogue
-        ));
+        );
+        choice.eventName = eventName;
+        node.choices.Add(choice);
 
         playerText = null;
         npcResponse = "";

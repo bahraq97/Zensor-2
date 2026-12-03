@@ -15,6 +15,12 @@ public class NPCParsedDialogueChoice
     /// <summary>Whether a linked dialogue is opened.</summary>
     public bool opensExternalDialogue;
 
+    /// <summary>
+    /// Name of a game event triggered by this choice, written as =&gt; event:name in the dialogue file.
+    /// The NPC's <see cref="NPCDialogueEvents"/> component decides what happens. Empty when no event is used.
+    /// </summary>
+    public string eventName;
+
     /// <summary>Creates one parsed dialogue choice.</summary>
     /// <param name="playerText">The answer shown to the player.</param>
     /// <param name="npcResponse">The NPC's response.</param>

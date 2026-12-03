@@ -16,18 +16,21 @@ MonoBehaviour:
     'ne Rarit\xE4t suchst, biste bei mir falsch.\n\n> Was liest du da?\n-> lesen_1\n\n>
     Ich suche eine bestimmte Platte.\n-> platte_1\n\n> Arbeitest du hier?\n-> arbeit_1\n\n>
     Schon gut, ich schau mich nur um.\nNPC: Na denn. Und mach die T\xFCr zu, det
-    zieht wie Hechtsuppe.\n-> end\n\n\n::lesen_1\nNPC: [PLACEHOLDER]\n-> hub\n\n\n::platte_1\nNPC:
-    Frag Burkhardt, der kennt jede Pressung. Ick mach hier blo\xDF die Zettel.\n\n>
-    Und wenn er sie nicht hat?\n-> platte_2\n\n> Wo ist er?\n-> platte_wo\n\n> Danke,
-    tsch\xFCss.\nNPC: Jern. Und mach die T\xFCr hinter dir zu.\n-> end\n\n\n::platte_wo\nNPC:
-    Wahrscheinlich hinten im Lager und schleppt Kisten. Oder er h\xE4ngt schon wieder
-    mit London am Telefon.\n\n> Wer ist dieser Burkhardt \xFCberhaupt?\n-> burkhardt_1\n\n>
-    Dann warte ich auf ihn.\nNPC: Mach dit. Aber setz dich nich uff die Neuheiten.\n->
-    hub\n\n\n::platte_2\nNPC: Denn isse zensiert. Dit sagt er jedenfalls immer.\n\n>
-    Daher der Name?\nNPC: Jenau. Seitdem nennen ihn alle blo\xDF noch Zensor.\n->
-    hub\n\n\n::arbeit_1\nNPC: Ick mach hier die Buchhaltung, also die Zettelwirtschaft.
-    Ick bin \xFCbrigens Cola, eigentlich Coca Cola. Frag nich.\n\n> Klingt nach Chaos.\n->
-    chaos\n\n> Warum nicht vorne an der Theke?\n-> theke\n\n> Lohnt sich das wenigstens?\n->
+    zieht wie Hechtsuppe.\n-> end\n\n\n::lesen_1\nNPC: Assasin, Nummer zwee. Zwei
+    Mark fuffzich, und ick hab sojar dran mitjeschrieben. Korrektur jelesen wird
+    bei uns aber grunds\xE4tzlich nich, dit merkste.\n\n> Zeig mal her.\n=> event:magazine\n\n>
+    Ach so.\n-> hub\n\n\n::platte_1\nNPC: Frag Burkhardt, der kennt jede Pressung.
+    Ick mach hier blo\xDF die Zettel.\n\n> Und wenn er sie nicht hat?\n-> platte_2\n\n>
+    Wo ist er?\n-> platte_wo\n\n> Danke, tsch\xFCss.\nNPC: Jern. Und mach die T\xFCr
+    hinter dir zu.\n-> end\n\n\n::platte_wo\nNPC: Wahrscheinlich hinten im Lager
+    und schleppt Kisten. Oder er h\xE4ngt schon wieder mit London am Telefon.\n\n>
+    Wer ist dieser Burkhardt \xFCberhaupt?\n-> burkhardt_1\n\n> Dann warte ich auf
+    ihn.\nNPC: Mach dit. Aber setz dich nich uff die Neuheiten.\n-> hub\n\n\n::platte_2\nNPC:
+    Denn isse zensiert. Dit sagt er jedenfalls immer.\n\n> Daher der Name?\nNPC:
+    Jenau. Seitdem nennen ihn alle blo\xDF noch Zensor.\n-> hub\n\n\n::arbeit_1\nNPC:
+    Ick mach hier die Buchhaltung, also die Zettelwirtschaft. Ick bin \xFCbrigens
+    Cola, eigentlich Coca Cola. Frag nich.\n\n> Klingt nach Chaos.\n-> chaos\n\n>
+    Warum nicht vorne an der Theke?\n-> theke\n\n> Lohnt sich das wenigstens?\n->
     konzerte_1\n\n> Na dann, viel Spa\xDF.\nNPC: Danke. Den werd ick mit die Kassenb\xFCcher
     haben.\n-> end\n\n\n::chaos\nNPC: Burkhardt is dit Chaos, ick bin blo\xDF der
     Karton drunter. Neulich stand 'ne Bestellung uff 'ner Plattenh\xFClle. Die H\xFClle
