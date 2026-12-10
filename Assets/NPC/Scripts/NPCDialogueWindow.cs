@@ -109,6 +109,15 @@ public class NPCDialogueWindow : MonoBehaviour
     /// <summary>Complete text restored when a running typing animation is stopped early.</summary>
     private string fullCurrentText;
 
+    /// <summary>True while a conversation is hidden for an event (for example the magazine) and waits to be resumed.</summary>
+    private bool conversationSuspended;
+
+    /// <summary>NPC of the current conversation, or null when no conversation is open.</summary>
+    public NPCController CurrentNPC => currentNPC;
+
+    /// <summary>Whether the current conversation is hidden and waits for <see cref="ResumeConversation"/>.</summary>
+    public bool IsConversationSuspended => conversationSuspended;
+
     /// <summary>Required ID of the first node in every full dialogue.</summary>
     private const string RootNodeId = "start";
 
@@ -167,6 +176,7 @@ public class NPCDialogueWindow : MonoBehaviour
         if (closeButton != null)
             closeButton.gameObject.SetActive(true);
 
+        conversationSuspended = false;
         root.SetActive(true);
         SetWindowMode(true);
         RenderNode(currentNode);
@@ -177,6 +187,11 @@ public class NPCDialogueWindow : MonoBehaviour
     /// <param name="npc">The NPC that said the line.</param>
     public void ShowReactionDialogue(string text, NPCController npc)
     {
+        // A short reaction must never replace an open or suspended conversation,
+        // otherwise the conversation's NPC would never be released.
+        if (currentNodes != null)
+            return;
+
         currentNPC = npc;
         ShowReactionDialogue(text, defaultReactionDuration);
     }
@@ -186,6 +201,9 @@ public class NPCDialogueWindow : MonoBehaviour
     /// <param name="duration">How long the text remains visible.</param>
     public void ShowReactionDialogue(string text, float duration)
     {
+        if (currentNodes != null)
+            return;
+
         StopAutoHide();
         StopTyping();
         string formattedText = FormatNpcText(text);
@@ -269,6 +287,13 @@ public class NPCDialogueWindow : MonoBehaviour
                 return;
             }
 
+            if (!string.IsNullOrWhiteSpace(node.eventName))
+            {
+                string eventName = node.eventName;
+                AddSingleContinueChoice("Weiter", () => TriggerDialogueEvent(eventName));
+                return;
+            }
+
             if (!string.IsNullOrWhiteSpace(node.nextNodeId))
             {
                 if (currentNodes.TryGetValue(
@@ -302,6 +327,18 @@ public class NPCDialogueWindow : MonoBehaviour
             return;
         }
 
+        if (!string.IsNullOrWhiteSpace(choice.eventName))
+        {
+            string eventName = choice.eventName;
+
+            if (!string.IsNullOrWhiteSpace(choice.npcResponse))
+                AddSingleContinueChoice("Weiter", () => TriggerDialogueEvent(eventName));
+            else
+                TriggerDialogueEvent(eventName);
+
+            return;
+        }
+
         if (choice.opensExternalDialogue)
         {
             if (currentScript != null && currentScript.externalDialogue != null)
@@ -324,6 +361,80 @@ public class NPCDialogueWindow : MonoBehaviour
                 Debug.LogWarning($"Dialogue node not found: {choice.nextNodeId}");
             }
         }
+    }
+
+    /// <summary>
+    /// Triggers a game event on the current NPC's <see cref="NPCDialogueEvents"/> component.
+    /// The event handler decides whether the conversation is suspended, continued or closed.
+    /// </summary>
+    /// <param name="eventName">The event name from the dialogue file, without the event: prefix.</param>
+    /// <returns>True when a handler was found for the event.</returns>
+    public bool TriggerDialogueEvent(string eventName)
+    {
+        NPCDialogueEvents events = currentNPC != null
+            ? currentNPC.GetComponentInChildren<NPCDialogueEvents>()
+            : null;
+
+        if (events != null && events.Trigger(eventName))
+            return true;
+
+        Debug.LogWarning(
+            $"Dialogue event '{eventName}' has no handler on " +
+            $"{(currentNPC != null ? currentNPC.name : "no NPC")}."
+        );
+
+        // Show the current node's choices again so the player is not stuck without any options.
+        if (currentNode != null && !conversationSuspended)
+            RenderNode(currentNode, false);
+
+        return false;
+    }
+
+    /// <summary>
+    /// Hides the conversation without ending it.
+    /// The NPC interaction, the dialogue camera and the interaction block stay active until
+    /// <see cref="ResumeConversation"/> or <see cref="CloseConversation"/> is called.
+    /// </summary>
+    public void SuspendConversation()
+    {
+        if (currentNodes == null)
+            return;
+
+        StopAutoHide();
+        StopTyping();
+        ClearChoices();
+
+        if (root != null)
+            root.SetActive(false);
+
+        conversationSuspended = true;
+    }
+
+    /// <summary>Shows a suspended conversation again at the given node.</summary>
+    /// <param name="nodeId">The node to continue with. Falls back to ::start when the node does not exist.</param>
+    public void ResumeConversation(string nodeId)
+    {
+        if (currentNodes == null)
+        {
+            Debug.LogWarning("No suspended conversation to resume.");
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(nodeId) ||
+            !currentNodes.TryGetValue(nodeId, out NPCParsedDialogueNode node))
+        {
+            Debug.LogWarning($"Dialogue node not found: {nodeId}. Resuming at ::{RootNodeId}.");
+            currentNodes.TryGetValue(RootNodeId, out node);
+        }
+
+        conversationSuspended = false;
+
+        if (closeButton != null)
+            closeButton.gameObject.SetActive(true);
+
+        root.SetActive(true);
+        SetWindowMode(true);
+        RenderNode(node);
     }
 
     /// <summary>Adds the current NPC's name in front of a line.</summary>
@@ -370,6 +481,7 @@ public class NPCDialogueWindow : MonoBehaviour
         currentScript = null;
         currentNodes = null;
         currentNode = null;
+        conversationSuspended = false;
     }
 
     /// <summary>Shows a line immediately or starts the optional typing effect.</summary>

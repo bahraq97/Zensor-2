@@ -22,6 +22,12 @@ public class NPCParsedDialogueNode
     /// <summary>Whether a linked dialogue is opened.</summary>
     public bool opensExternalDialogue;
 
+    /// <summary>
+    /// Name of a game event triggered after this node, written as =&gt; event:name directly below the NPC line.
+    /// Empty when no event is used.
+    /// </summary>
+    public string eventName;
+
     /// <summary>Creates a parsed dialogue node.</summary>
     /// <param name="nodeId">The unique ID of the node.</param>
     public NPCParsedDialogueNode(string nodeId)
