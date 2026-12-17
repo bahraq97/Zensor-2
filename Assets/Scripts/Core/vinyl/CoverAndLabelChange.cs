@@ -36,7 +36,9 @@ public class CoverAndLabelChange : MonoBehaviour
         RecordInteractionScript recordInteraction = GetComponent<RecordInteractionScript>();
         if (recordInteraction == null)
         {
-            Debug.LogWarning($"{nameof(CoverAndLabelChange)} needs a {nameof(RecordInteractionScript)} on the same GameObject.", this);
+            Debug.LogWarning(
+                $"{nameof(CoverAndLabelChange)} needs a {nameof(RecordInteractionScript)} on the same GameObject.",
+                this);
             return;
         }
 

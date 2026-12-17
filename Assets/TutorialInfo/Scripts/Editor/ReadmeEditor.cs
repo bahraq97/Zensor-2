@@ -11,7 +11,7 @@ using System.Reflection;
 public class ReadmeEditor : Editor
 {
     static string s_ShowedReadmeSessionStateName = "ReadmeEditor.showedReadme";
-    
+
     static string s_ReadmeSourceDirectory = "Assets/TutorialInfo";
 
     const float k_Space = 16f;
@@ -24,10 +24,9 @@ public class ReadmeEditor : Editor
     static void RemoveTutorial()
     {
         if (EditorUtility.DisplayDialog("Readme-Assets entfernen",
-            
-            $"Alle Inhalte unter {s_ReadmeSourceDirectory} werden entfernt. Möchtest du fortfahren?",
-            "Fortfahren",
-            "Abbrechen"))
+                $"Alle Inhalte unter {s_ReadmeSourceDirectory} werden entfernt. Möchtest du fortfahren?",
+                "Fortfahren",
+                "Abbrechen"))
         {
             if (Directory.Exists(s_ReadmeSourceDirectory))
             {
@@ -106,10 +105,10 @@ public class ReadmeEditor : Editor
                 GUILayout.Space(k_Space);
                 GUILayout.Label(readme.icon, GUILayout.Width(iconWidth), GUILayout.Height(iconWidth));
             }
+
             GUILayout.Space(k_Space);
             GUILayout.BeginVertical();
             {
-
                 GUILayout.FlexibleSpace();
                 GUILayout.Label(readme.title, TitleStyle);
                 GUILayout.FlexibleSpace();
@@ -161,40 +160,35 @@ public class ReadmeEditor : Editor
         get { return m_LinkStyle; }
     }
 
-    [SerializeField]
-    GUIStyle m_LinkStyle;
+    [SerializeField] GUIStyle m_LinkStyle;
 
     GUIStyle TitleStyle
     {
         get { return m_TitleStyle; }
     }
 
-    [SerializeField]
-    GUIStyle m_TitleStyle;
+    [SerializeField] GUIStyle m_TitleStyle;
 
     GUIStyle HeadingStyle
     {
         get { return m_HeadingStyle; }
     }
 
-    [SerializeField]
-    GUIStyle m_HeadingStyle;
+    [SerializeField] GUIStyle m_HeadingStyle;
 
     GUIStyle BodyStyle
     {
         get { return m_BodyStyle; }
     }
 
-    [SerializeField]
-    GUIStyle m_BodyStyle;
+    [SerializeField] GUIStyle m_BodyStyle;
 
     GUIStyle ButtonStyle
     {
         get { return m_ButtonStyle; }
     }
 
-    [SerializeField]
-    GUIStyle m_ButtonStyle;
+    [SerializeField] GUIStyle m_ButtonStyle;
 
     void Init()
     {

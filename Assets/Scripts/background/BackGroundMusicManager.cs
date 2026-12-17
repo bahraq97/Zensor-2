@@ -14,17 +14,17 @@ namespace background
         public static BackGroundMusicManager Instance { get; private set; }
 
         /** Songs that are picked at random. */
-        [Header("Songs")]
-        public AudioClip[] songs;
+        [Header("Songs")] public AudioClip[] songs;
+
         /** AudioSources of all registered MusicBoxes. */
         private List<AudioSource> targetedBoxes = new();
-     
-        [Header("Playback")]
-        public float fadeSpeed = 2f;
+
+        [Header("Playback")] public float fadeSpeed = 2f;
         public float volume = 0.1f;
 
         /** The song that is currently playing. */
         AudioClip _currentClip;
+
         /** True while the music is fading out or paused. */
         bool stopping;
 
@@ -32,7 +32,12 @@ namespace background
         void Awake()
         {
             PlayBackGroundMusic();
-            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             Instance = this;
             DontDestroyOnLoad(gameObject);
         }
@@ -56,7 +61,7 @@ namespace background
         {
             //Debug.Log(stopping);
             //Debug.Log(targetedBoxes.Count);
-            if (targetedBoxes.Count == 0) return; 
+            if (targetedBoxes.Count == 0) return;
 
             if (stopping)
             {
@@ -65,9 +70,10 @@ namespace background
                     s.volume = Mathf.MoveTowards(s.volume, 0f, fadeSpeed * Time.deltaTime);
                     if (s.volume <= 0f) s.Pause();
                 }
+
                 return;
             }
-            
+
             if (!targetedBoxes[0].isPlaying)
                 PlayRandomOnAll();
         }

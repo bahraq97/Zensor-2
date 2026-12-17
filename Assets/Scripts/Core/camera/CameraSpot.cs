@@ -13,14 +13,19 @@ namespace Core.camera
     {
         /** Unique id of this spot, used by the registry and the navigation triggers. */
         [SerializeField] private string spotId;
+
         /** All objects in this spot that turn colored when the spot is revealed. */
         private IColorRevealable[] revealableChildren;
+
         /** The camera that is active while the player is at this spot. */
         [SerializeField] private CinemachineCamera spotCamera;
+
         /** Lets the player look around with right click, taken from the spotCamera if not set. */
         [SerializeField] private RightClickCameraOrbit rightClickCameraOrbit;
+
         /** If false, right click look is turned off even while this spot is active (e.g. during vinyl inspection). */
         [SerializeField] private bool allowRightClickLook = true;
+
         /** True while this is the current spot. */
         private bool isLookControlActive;
 
@@ -36,7 +41,7 @@ namespace Core.camera
             return this.spotCamera;
         }
 
-        
+
         /** Checks the references, collects all revealable children and turns the look control off. */
         public void Awake()
         {
@@ -88,7 +93,9 @@ namespace Core.camera
         {
             if (revealableChildren == null)
             {
-                Debug.LogError($"{nameof(CameraSpot)} '{spotId}' cannot reveal because revealableChildren was not initialized.", this);
+                Debug.LogError(
+                    $"{nameof(CameraSpot)} '{spotId}' cannot reveal because revealableChildren was not initialized.",
+                    this);
                 return;
             }
 

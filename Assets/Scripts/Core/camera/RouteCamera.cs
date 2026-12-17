@@ -39,7 +39,8 @@ namespace Core.camera
             CameraSpotRegistry registry = FindFirstObjectByType<CameraSpotRegistry>();
             if (registry == null)
             {
-                Debug.LogError($"{nameof(RouteCamera)} '{cameraId}' could not find a {nameof(CameraSpotRegistry)}.", this);
+                Debug.LogError($"{nameof(RouteCamera)} '{cameraId}' could not find a {nameof(CameraSpotRegistry)}.",
+                    this);
                 return;
             }
 

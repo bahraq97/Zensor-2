@@ -20,16 +20,14 @@ public class VinylSelectionUI : MonoBehaviour
     [SerializeField] private VinylSelectController controller;
     [SerializeField] private RecordInfoUI recordInfoUI;
 
-    [Header("Buttons")]
-    [SerializeField] private GameObject infoButton;
+    [Header("Buttons")] [SerializeField] private GameObject infoButton;
     [SerializeField] private GameObject closeInfoButton;
     [SerializeField] private GameObject browseMoreButton;
     [SerializeField] private GameObject playButton;
     [SerializeField] private GameObject nextTrackButton;
     [SerializeField] private GameObject previousTrackButton;
 
-    [Header("Guidance")]
-    [SerializeField] private GameObject guidanceRoot;
+    [Header("Guidance")] [SerializeField] private GameObject guidanceRoot;
     [SerializeField] private TMP_Text primaryHintText;
     [SerializeField] private TMP_Text secondaryHintText;
 

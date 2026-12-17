@@ -13,8 +13,7 @@ using UnityEngine;
 public class FotowandInteractable : MonoBehaviour, IFotowand
 {
     /// <summary>Content shown in the info panel when this poster is clicked.</summary>
-    [Header("Data")]
-    public FotowandData data;
+    [Header("Data")] public FotowandData data;
 
     private HoverYellowTint hoverYellowTint;
 

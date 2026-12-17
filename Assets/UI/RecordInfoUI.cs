@@ -21,8 +21,9 @@ public class RecordInfoUI : MonoBehaviour
     [SerializeField] private TMP_Text yearText;
     [SerializeField] private TMP_Text descriptionText;
 
-    [Header("Fallback Text")]
-    [SerializeField] private string unknownTitle = "Unbekannter Titel";
+    [Header("Fallback Text")] [SerializeField]
+    private string unknownTitle = "Unbekannter Titel";
+
     [SerializeField] private string unknownAuthor = "Unbekannter Künstler";
     [SerializeField] private string unknownAlbum = "Unbekanntes Album";
     [SerializeField] private string unknownYear = "Unbekanntes Jahr";

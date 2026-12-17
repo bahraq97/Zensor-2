@@ -8,6 +8,7 @@ public class NPCParsedDialogueNode
 {
     /// <summary>The unique ID of this node.</summary>
     public string nodeId;
+
     /// <summary>The text the NPC says at the start of this node.</summary>
     public string npcLine;
 
@@ -17,8 +18,10 @@ public class NPCParsedDialogueNode
 
     /// <summary>An optional next node that does not need a player choice.</summary>
     public string nextNodeId;
+
     /// <summary>Whether the dialogue ends at this node.</summary>
     public bool endsDialogue;
+
     /// <summary>Whether a linked dialogue is opened.</summary>
     public bool opensExternalDialogue;
 

@@ -19,13 +19,17 @@ using UnityEngine.Serialization;
 public class VinylInspectionView : MonoBehaviour
 {
     [SerializeField] private VinylSelectController vinylSelectController;
-    [FormerlySerializedAs("inspectionPoint")]
-    [SerializeField] private Transform twelveInchInspectionPoint;
+
+    [FormerlySerializedAs("inspectionPoint")] [SerializeField]
+    private Transform twelveInchInspectionPoint;
+
     [SerializeField] private Transform sevenInchInspectionPoint;
     [SerializeField] private float positionSpeed = 6f;
     [SerializeField] private float rotationSpeed = 15f;
-    [FormerlySerializedAs("vinylDiscInspectionXOffset")]
-    [SerializeField] private float twelveInchDiscInspectionXOffset = 0.2f;
+
+    [FormerlySerializedAs("vinylDiscInspectionXOffset")] [SerializeField]
+    private float twelveInchDiscInspectionXOffset = 0.2f;
+
     [SerializeField] private float sevenInchDiscInspectionXOffset = 0.12f;
 
     private Transform _inspectedVinyl;

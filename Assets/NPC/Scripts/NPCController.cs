@@ -56,8 +56,10 @@ public class NPCController : MonoBehaviour
     /// Assigning a different profile changes content and behavior without requiring another controller script.
     /// </summary>
     [Header("NPC Profile")]
-    [Tooltip("Reusable NPC data asset containing the name, mood settings, reactions, menu interactions and default dialogue.")]
-    [SerializeField] private NPCProfile profile;
+    [Tooltip(
+        "Reusable NPC data asset containing the name, mood settings, reactions, menu interactions and default dialogue.")]
+    [SerializeField]
+    private NPCProfile profile;
 
     /// <summary>
     /// Mood active when the NPC is loaded.
@@ -65,8 +67,10 @@ public class NPCController : MonoBehaviour
     /// Reaction rules can replace this value later by calling <see cref="SetMood"/>.
     /// </summary>
     [Header("Mood State Machine")]
-    [Tooltip("Mood used when the NPC starts. Its matching profile entry controls movement speed and patrol waiting time.")]
-    [SerializeField] private NPCMood currentMood = NPCMood.Normal;
+    [Tooltip(
+        "Mood used when the NPC starts. Its matching profile entry controls movement speed and patrol waiting time.")]
+    [SerializeField]
+    private NPCMood currentMood = NPCMood.Normal;
 
     /// <summary>
     /// NavMeshAgent responsible for path finding and movement.
@@ -75,7 +79,8 @@ public class NPCController : MonoBehaviour
     /// </summary>
     [Header("Movement")]
     [Tooltip("NavMeshAgent used for patrol and interaction movement. Usually the agent on this GameObject.")]
-    [SerializeField] private NavMeshAgent agent;
+    [SerializeField]
+    private NavMeshAgent agent;
 
     /// <summary>
     /// Distance from the interaction anchor at which the NPC is considered to have arrived.
@@ -83,7 +88,8 @@ public class NPCController : MonoBehaviour
     /// This temporarily replaces the agent's normal stopping distance and is restored after arrival or cancellation.
     /// </summary>
     [Tooltip("Distance kept from the interaction anchor. 1.5 leaves a natural gap between the NPC and player.")]
-    [SerializeField] private float interactionArrivalDistance = 1.5f;
+    [SerializeField]
+    private float interactionArrivalDistance = 1.5f;
 
     /// <summary>
     /// Scene transforms the NPC can visit while patrolling.
@@ -91,7 +97,8 @@ public class NPCController : MonoBehaviour
     /// Null entries are not useful and can cause the selected target to be skipped.
     /// </summary>
     [Tooltip("Scene points used by the patrol. Their list order matters when random selection is disabled.")]
-    [SerializeField] private List<Transform> patrolPoints = new List<Transform>();
+    [SerializeField]
+    private List<Transform> patrolPoints = new List<Transform>();
 
     /// <summary>
     /// Distance from a patrol point at which the agent counts the point as reached.
@@ -99,29 +106,32 @@ public class NPCController : MonoBehaviour
     /// This value is copied to the agent when mood settings are applied; interaction movement uses its own arrival distance.
     /// </summary>
     [Tooltip("Arrival distance for patrol points. 0.5 avoids waiting for an exact position on the NavMesh.")]
-    [SerializeField] private float stoppingDistance = 0.5f;
+    [SerializeField]
+    private float stoppingDistance = 0.5f;
 
     /// <summary>
     /// Whether the patrol coroutine starts automatically after the optional welcome interaction.
     /// Disable it for stationary NPCs or when another script should decide when patrol begins.
     /// </summary>
     [Header("Patrol Behaviour")]
-    [Tooltip("Starts patrolling automatically after the optional welcome dialogue. Disable for stationary or externally controlled NPCs.")]
-    [SerializeField] private bool startPatrollingOnStart = true;
+    [Tooltip(
+        "Starts patrolling automatically after the optional welcome dialogue. Disable for stationary or externally controlled NPCs.")]
+    [SerializeField]
+    private bool startPatrollingOnStart = true;
 
     /// <summary>
     /// Chooses how the next patrol point is selected.
     /// When enabled a random list entry is used; when disabled the list is visited from top to bottom and then repeated.
     /// </summary>
-    [Tooltip("Enabled: choose random patrol points. Disabled: visit them in list order.")]
-    [SerializeField] private bool pickRandomPoints = true;
+    [Tooltip("Enabled: choose random patrol points. Disabled: visit them in list order.")] [SerializeField]
+    private bool pickRandomPoints = true;
 
     /// <summary>
     /// Prevents random patrol from immediately choosing the previous point again.
     /// This setting has no effect in sequential mode and is unnecessary when only one patrol point exists.
     /// </summary>
-    [Tooltip("In random mode, prevents selecting the same patrol point twice in a row.")]
-    [SerializeField] private bool avoidSamePointTwice = true;
+    [Tooltip("In random mode, prevents selecting the same patrol point twice in a row.")] [SerializeField]
+    private bool avoidSamePointTwice = true;
 
     /// <summary>
     /// Whether clicks and scripted interaction requests are allowed to start a dialogue with this NPC.
@@ -129,7 +139,8 @@ public class NPCController : MonoBehaviour
     /// </summary>
     [Header("Interactions")]
     [Tooltip("Allows this NPC to start direct interactions. Disable for decorative or temporarily unavailable NPCs.")]
-    [SerializeField] private bool isInteractable = true;
+    [SerializeField]
+    private bool isInteractable = true;
 
     /// <summary>Read-only access to the Inspector setting that allows direct interaction.</summary>
     public bool IsInteractable => isInteractable;
@@ -138,8 +149,10 @@ public class NPCController : MonoBehaviour
     /// Whether the NPC walks to the interaction anchor before the dialogue opens.
     /// Disable for seated or stationary NPCs.
     /// </summary>
-    [Tooltip("Disable for seated or stationary NPCs: the dialogue opens in place without walking to the interaction anchor.")]
-    [SerializeField] private bool walkToInteractionAnchor = true;
+    [Tooltip(
+        "Disable for seated or stationary NPCs: the dialogue opens in place without walking to the interaction anchor.")]
+    [SerializeField]
+    private bool walkToInteractionAnchor = true;
 
     /// <summary>Read-only access to the Inspector setting that makes this NPC walk to the interaction anchor first.</summary>
     public bool WalkToInteractionAnchor => walkToInteractionAnchor;
@@ -149,37 +162,45 @@ public class NPCController : MonoBehaviour
     /// The normal patrol waits until this interaction has finished.
     /// </summary>
     [Tooltip("Starts the welcome dialogue automatically after the NPC appears, before automatic patrol begins.")]
-    [SerializeField] private bool doWelcomeInteractionAfterSpawn;
+    [SerializeField]
+    private bool doWelcomeInteractionAfterSpawn;
 
     /// <summary>
     /// Dialogue used only by the automatic welcome interaction.
     /// It is separate from <see cref="NPCProfile.defaultDialogueScript"/>, which is used for normal player-started conversations.
     /// </summary>
-    [Tooltip("Dialogue used by the automatic welcome interaction. Normal clicks use the default dialogue from the NPC profile.")]
-    [SerializeField] private NPCDialogueScript welcomeDialogueScript;
+    [Tooltip(
+        "Dialogue used by the automatic welcome interaction. Normal clicks use the default dialogue from the NPC profile.")]
+    [SerializeField]
+    private NPCDialogueScript welcomeDialogueScript;
 
     /// <summary>
     /// Time in seconds before an enabled welcome interaction starts.
     /// The small 0.1 second default lets other scene objects finish their Awake setup before the interaction handler is requested.
     /// </summary>
     [Tooltip("Delay before the automatic welcome dialogue. A short delay gives scene managers time to initialize.")]
-    [SerializeField] private float welcomeInteractionDelay = 0.1f;
+    [SerializeField]
+    private float welcomeInteractionDelay = 0.1f;
 
     /// <summary>
     /// Additional distance the NPC may lose after reaching its closest point to a moving interaction anchor.
     /// If the current distance becomes larger than the shortest measured distance plus this tolerance, the walk is cancelled.
     /// The default 1 unit allows small movement without letting the NPC chase a target that is clearly moving away.
     /// </summary>
-    [Tooltip("Cancels interaction movement when the anchor moves this far away after the NPC had already moved closer.")]
-    [SerializeField] private float interactionMoveAwayTolerance = 1f;
+    [Tooltip(
+        "Cancels interaction movement when the anchor moves this far away after the NPC had already moved closer.")]
+    [SerializeField]
+    private float interactionMoveAwayTolerance = 1f;
 
     /// <summary>
     /// Time in seconds between path updates while following the interaction anchor.
     /// The default 0.15 seconds reacts quickly to small anchor movement without recalculating the destination every frame.
     /// Lower values follow moving anchors more closely but request new NavMesh paths more often.
     /// </summary>
-    [Tooltip("Seconds between destination updates while approaching the interaction anchor. Lower is more responsive but recalculates paths more often.")]
-    [SerializeField] private float interactionDestinationRefreshRate = 0.15f;
+    [Tooltip(
+        "Seconds between destination updates while approaching the interaction anchor. Lower is more responsive but recalculates paths more often.")]
+    [SerializeField]
+    private float interactionDestinationRefreshRate = 0.15f;
 
     /// <summary>
     /// Animation bridge for movement and interaction parameters.
@@ -187,7 +208,8 @@ public class NPCController : MonoBehaviour
     /// </summary>
     [Header("Animation")]
     [Tooltip("Component that updates the NPC Animator and receives the interaction state.")]
-    [SerializeField] private NPCAnimationController animationController;
+    [SerializeField]
+    private NPCAnimationController animationController;
 
     /// <summary>
     /// Whether patrol points, connecting lines and the active target are drawn in Unity's Scene view.
@@ -195,14 +217,16 @@ public class NPCController : MonoBehaviour
     /// </summary>
     [Header("Debug")]
     [Tooltip("Draws patrol helpers in the Scene view. This does not affect the built game.")]
-    [SerializeField] private bool drawGizmos = true;
+    [SerializeField]
+    private bool drawGizmos = true;
 
     /// <summary>
     /// Patrol target currently selected by the running patrol loop.
     /// It is serialized only so it can be inspected while debugging; normally it should not be assigned manually.
     /// </summary>
     [Tooltip("Runtime debug value showing the active patrol target. Normally do not assign this manually.")]
-    [SerializeField] private Transform currentTarget;
+    [SerializeField]
+    private Transform currentTarget;
 
     /// <summary>The reusable profile assigned to this NPC.</summary>
     public NPCProfile Profile => profile;
@@ -247,8 +271,10 @@ public class NPCController : MonoBehaviour
     }
 
     [Header("Dialogue Camera")]
-    [Tooltip("Optional camera that becomes active while the player talks to this NPC. Leave empty to keep the current view.")]
-    [SerializeField] private CinemachineCamera dialogueCamera;
+    [Tooltip(
+        "Optional camera that becomes active while the player talks to this NPC. Leave empty to keep the current view.")]
+    [SerializeField]
+    private CinemachineCamera dialogueCamera;
 
     /// <summary>Priority of the dialogue camera, higher than the spot cameras (10) so Cinemachine blends to it.</summary>
     private const int DialogueCameraPriority = 100;
@@ -416,7 +442,6 @@ public class NPCController : MonoBehaviour
             StopCoroutine(patrolRoutine);
 
         patrolRoutine = null;
-
     }
 
     /// <summary>
@@ -568,7 +593,7 @@ public class NPCController : MonoBehaviour
 
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
             agent.isStopped = false;
-        
+
         if (interactionMoveRoutine != null)
         {
             StopCoroutine(interactionMoveRoutine);
@@ -719,6 +744,7 @@ public class NPCController : MonoBehaviour
                 shortestDistanceToAnchor = currentDistanceToAnchor;
                 agent.SetDestination(GetFlatAnchorPosition(anchor));
             }
+
             bool movedAwayAfterGettingCloser =
                 currentDistanceToAnchor > shortestDistanceToAnchor + interactionMoveAwayTolerance;
 

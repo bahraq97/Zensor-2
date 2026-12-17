@@ -11,15 +11,17 @@ public class NPCNumericReactionListener : MonoBehaviour
     /// When empty, the listener searches for an NPCController on the same GameObject during Awake.
     /// </summary>
     [Header("References")]
-    [Tooltip("NPC that receives numeric reaction events. The NPCController on this GameObject is used automatically when empty.")]
-    [SerializeField] private NPCController npc;
+    [Tooltip(
+        "NPC that receives numeric reaction events. The NPCController on this GameObject is used automatically when empty.")]
+    [SerializeField]
+    private NPCController npc;
 
     /// <summary>
     /// Shared gameplay component that owns the number and raises its ValueChanged event.
     /// This type is defined outside the NPC folder so counters can notify an NPC without depending on NPC internals.
     /// </summary>
-    [Tooltip("Gameplay number source whose ValueChanged event should be forwarded to the NPC.")]
-    [SerializeField] private GameIntValueSource valueSource;
+    [Tooltip("Gameplay number source whose ValueChanged event should be forwarded to the NPC.")] [SerializeField]
+    private GameIntValueSource valueSource;
 
     /// <summary>
     /// Technical ID placed in <see cref="NPCReactionContext.objectId"/>.
@@ -27,14 +29,16 @@ public class NPCNumericReactionListener : MonoBehaviour
     /// </summary>
     [Header("Reaction Context")]
     [Tooltip("Technical source ID used by reaction rules. It must exactly match a rule's required object ID.")]
-    [SerializeField] private string sourceId = "numeric_source";
+    [SerializeField]
+    private string sourceId = "numeric_source";
 
     /// <summary>
     /// Readable source name placed in <see cref="NPCReactionContext.objectDisplayName"/>.
     /// It helps with display or debugging but is not currently checked by NPCReactionRule.Matches.
     /// </summary>
     [Tooltip("Readable source name included in the reaction context. Current rule matching does not use this value.")]
-    [SerializeField] private string sourceDisplayName = "Numeric Source";
+    [SerializeField]
+    private string sourceDisplayName = "Numeric Source";
 
     /// <summary>
     /// Whether the current number should be sent immediately when this listener becomes enabled.
@@ -43,7 +47,8 @@ public class NPCNumericReactionListener : MonoBehaviour
     /// </summary>
     [Header("Behaviour")]
     [Tooltip("Evaluates the source's existing value when enabled. Disable to react only to future changes.")]
-    [SerializeField] private bool evaluateCurrentValueOnEnable = true;
+    [SerializeField]
+    private bool evaluateCurrentValueOnEnable = true;
 
     /// <summary>Finds the NPC on the same GameObject when none was assigned.</summary>
     private void Awake()

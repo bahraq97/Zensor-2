@@ -63,11 +63,16 @@ public static class RecordMetadataUISetup
         RemoveObsoleteChild(panel.transform, "PlayableText");
         RemoveObsoleteChild(panel.transform, "CoverImage");
 
-        var titleText = GetOrCreateText(panel.transform, "TitleText", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -120f), new Vector2(-48f, 75.3654f), 30f, out _);
-        var authorText = GetOrCreateText(panel.transform, "AuthorText", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -190f), new Vector2(-48f, 30f), 30f, out _);
-        var albumText = GetOrCreateText(panel.transform, "AlbumText", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -250f), new Vector2(-48f, 30f), 30f, out _);
-        var yearText = GetOrCreateText(panel.transform, "YearText", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -310f), new Vector2(-48f, 34.6054f), 30f, out _);
-        var descriptionText = GetOrCreateText(panel.transform, "DescriptionText", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -625f), new Vector2(-48f, 520f), 22f, out _);
+        var titleText = GetOrCreateText(panel.transform, "TitleText", new Vector2(0f, 1f), new Vector2(1f, 1f),
+            new Vector2(0.5f, 0.5f), new Vector2(0f, -120f), new Vector2(-48f, 75.3654f), 30f, out _);
+        var authorText = GetOrCreateText(panel.transform, "AuthorText", new Vector2(0f, 1f), new Vector2(1f, 1f),
+            new Vector2(0.5f, 0.5f), new Vector2(0f, -190f), new Vector2(-48f, 30f), 30f, out _);
+        var albumText = GetOrCreateText(panel.transform, "AlbumText", new Vector2(0f, 1f), new Vector2(1f, 1f),
+            new Vector2(0.5f, 0.5f), new Vector2(0f, -250f), new Vector2(-48f, 30f), 30f, out _);
+        var yearText = GetOrCreateText(panel.transform, "YearText", new Vector2(0f, 1f), new Vector2(1f, 1f),
+            new Vector2(0.5f, 0.5f), new Vector2(0f, -310f), new Vector2(-48f, 34.6054f), 30f, out _);
+        var descriptionText = GetOrCreateText(panel.transform, "DescriptionText", new Vector2(0f, 1f),
+            new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0f, -625f), new Vector2(-48f, 520f), 22f, out _);
         descriptionText.alignment = TextAlignmentOptions.TopLeft;
         descriptionText.overflowMode = TextOverflowModes.Overflow;
         descriptionText.enableAutoSizing = true;
@@ -110,7 +115,8 @@ public static class RecordMetadataUISetup
         ApplyButtonColors(vinylButtonCanvas);
         ApplyButtonLayout(canvas.transform);
         ApplyButtonLayout(vinylButtonCanvas);
-        ApplyButtonStyle(GameObject.Find("HomeButton"), ExitButtonColor, ExitButtonHighlight, ExitButtonPressed, "Zum Start");
+        ApplyButtonStyle(GameObject.Find("HomeButton"), ExitButtonColor, ExitButtonHighlight, ExitButtonPressed,
+            "Zum Start");
 
         // Mark the scene as changed so Unity knows it should be saved.
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
@@ -137,16 +143,24 @@ public static class RecordMetadataUISetup
             return;
         }
 
-        ApplyButtonStyle(FindDirectChild(canvasTransform, "BrowseMore"), ExitButtonColor, ExitButtonHighlight, ExitButtonPressed, "Stöbern");
-        ApplyButtonStyle(FindDirectChild(canvasTransform, "Back"), ExitButtonColor, ExitButtonHighlight, ExitButtonPressed, "Zurück");
-        ApplyButtonStyle(FindDirectChild(canvasTransform, "CloseInfo"), ExitButtonColor, ExitButtonHighlight, ExitButtonPressed, "Schließen");
-        ApplyButtonStyle(FindDirectChild(canvasTransform, "Previous"), ExitButtonColor, ExitButtonHighlight, ExitButtonPressed, "Zurück");
-        ApplyButtonStyle(FindDirectChild(canvasTransform, "Info"), PositiveButtonColor, PositiveButtonHighlight, PositiveButtonPressed, "Info");
-        ApplyButtonStyle(FindDirectChild(canvasTransform, "Play"), PositiveButtonColor, PositiveButtonHighlight, PositiveButtonPressed, "Abspielen");
-        ApplyButtonStyle(FindDirectChild(canvasTransform, "Next"), PositiveButtonColor, PositiveButtonHighlight, PositiveButtonPressed, "Weiter");
+        ApplyButtonStyle(FindDirectChild(canvasTransform, "BrowseMore"), ExitButtonColor, ExitButtonHighlight,
+            ExitButtonPressed, "Stöbern");
+        ApplyButtonStyle(FindDirectChild(canvasTransform, "Back"), ExitButtonColor, ExitButtonHighlight,
+            ExitButtonPressed, "Zurück");
+        ApplyButtonStyle(FindDirectChild(canvasTransform, "CloseInfo"), ExitButtonColor, ExitButtonHighlight,
+            ExitButtonPressed, "Schließen");
+        ApplyButtonStyle(FindDirectChild(canvasTransform, "Previous"), ExitButtonColor, ExitButtonHighlight,
+            ExitButtonPressed, "Zurück");
+        ApplyButtonStyle(FindDirectChild(canvasTransform, "Info"), PositiveButtonColor, PositiveButtonHighlight,
+            PositiveButtonPressed, "Info");
+        ApplyButtonStyle(FindDirectChild(canvasTransform, "Play"), PositiveButtonColor, PositiveButtonHighlight,
+            PositiveButtonPressed, "Abspielen");
+        ApplyButtonStyle(FindDirectChild(canvasTransform, "Next"), PositiveButtonColor, PositiveButtonHighlight,
+            PositiveButtonPressed, "Weiter");
     }
 
-    private static void ApplyButtonStyle(GameObject buttonObject, Color normal, Color highlighted, Color pressed, string labelText = null)
+    private static void ApplyButtonStyle(GameObject buttonObject, Color normal, Color highlighted, Color pressed,
+        string labelText = null)
     {
         if (buttonObject == null)
         {
@@ -350,5 +364,4 @@ public static class RecordMetadataUISetup
 
         return text;
     }
-
 }

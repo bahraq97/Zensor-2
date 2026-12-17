@@ -14,33 +14,39 @@ namespace Interaction.util.ColorReveal
     {
         /** How long the fade between gray and color takes (in seconds). */
         private const float TransitionDuration = 0.3f;
+
         /** If true, the renderers of all children get colored too, not only the one on this object.
          * This is important for the current vinyls
          */
-        [Header("Renderers")]
-        [SerializeField] private bool includeChildRenderers = false;
+        [Header("Renderers")] [SerializeField] private bool includeChildRenderers = false;
 
         /** True while the object is locked in color (e.g. the selected vinyl). */
         private bool stayColored;
 
         /** True while the current camera spot reveals this object. */
         private bool revealedBySpot;
+
         /** True while the mouse is over this object. */
         private bool revealedByHover;
-        
+
         /** All renderers that use the FadeColor shader. */
         private readonly List<Renderer> _renderers = new List<Renderer>();
+
         /** Used to set _ColorAmount without changing the shared material. */
         private MaterialPropertyBlock _propertyBlock;
+
         /** The fade that is running right now, or null. */
         private Coroutine _transitionRoutine;
+
         /** True while the object is gray. */
         private bool _isGrayscale;
 
         /** _ColorAmount ID in shader */
         private static readonly int ColorAmountId = Shader.PropertyToID("_ColorAmount");
+
         /** _ColorAmount value for gray. */
         private const float GrayscaleAmount = 0f;
+
         /** _ColorAmount value for full color. */
         private const float ColorAmount = 1f;
 
@@ -55,7 +61,8 @@ namespace Interaction.util.ColorReveal
 
             if (_renderers.Count == 0)
             {
-                Debug.LogWarning($"{name} uses ColorRevealToggle, but no renderer with the custom shader was found.", this);
+                Debug.LogWarning($"{name} uses ColorRevealToggle, but no renderer with the custom shader was found.",
+                    this);
             }
 
             _isGrayscale = true;
@@ -93,10 +100,10 @@ namespace Interaction.util.ColorReveal
         private void ApplyState()
         {
             bool showColor = revealedBySpot || revealedByHover || stayColored;
-            
+
             if (_isGrayscale == !showColor)
                 return;
-            
+
             _isGrayscale = !showColor;
             StartColorTransition(_isGrayscale ? GrayscaleAmount : ColorAmount);
         }
@@ -255,7 +262,7 @@ namespace Interaction.util.ColorReveal
 
             return colorAmounts;
         }
-        
+
         /**
          * Locks or unlocks the object in color.
          *

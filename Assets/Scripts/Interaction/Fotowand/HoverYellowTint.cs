@@ -15,8 +15,7 @@ public class HoverYellowTint : MonoBehaviour, IColorRevealable
     [SerializeField] private Color tintColor = new Color(1f, 0.92f, 0.5f, 1f);
 
     /// <summary>How strongly the tint is blended with white (0 = none, 1 = full tint color).</summary>
-    [Range(0f, 1f)]
-    [SerializeField] private float tintStrength = 0.2f;
+    [Range(0f, 1f)] [SerializeField] private float tintStrength = 0.2f;
 
     private Renderer[] renderers;
     private MaterialPropertyBlock propertyBlock;

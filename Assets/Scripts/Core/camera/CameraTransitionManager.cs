@@ -14,21 +14,28 @@ namespace Core.camera
 
         /** Knows the current spot. */
         [SerializeField] private SpotManager spotManager;
+
         /** Used to find the spots and route cameras by id. */
         [SerializeField] private CameraSpotRegistry registry;
+
         /** The CinemachineBrain on the main camera, searched in Awake if not set. */
         [SerializeField] private CinemachineBrain brain;
+
         /** Minimum time each route camera stays active (in seconds). */
         [SerializeField] private float routeCameraTime = 0.25f;
+
         /** Priority of all cameras that are not active. */
         [SerializeField] private int inactivePriority = 0;
+
         /** Priority of the active camera, Cinemachine blends to the camera with the highest priority. */
         [SerializeField] private int activePriority = 10;
+
         /** Minimum time before the transition to the destination spot counts as finished (in seconds). */
         [SerializeField] private float finishDelay = 0.75f;
 
         /** The transition that is running right now, or null. */
         private Coroutine currentTransition;
+
         /** True while the camera moves between spots. */
         public bool IsTransitioning { get; private set; }
 
@@ -176,7 +183,6 @@ namespace Core.camera
                 spotManager.SetCurrentSpot(destinationSpot);
 
             FinishTransition();
-
         }
 
         /**

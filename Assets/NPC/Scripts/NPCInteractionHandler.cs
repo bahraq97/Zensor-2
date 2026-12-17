@@ -15,22 +15,24 @@ public class NPCInteractionHandler : MonoBehaviour
     /// Camera used to turn the pointer position into a ray through the 3D scene.
     /// When empty, <see cref="Camera.main"/> is used during Awake, which requires a camera tagged MainCamera.
     /// </summary>
-    [Tooltip("Camera used for click raycasts. When empty, Unity's MainCamera is used.")]
-    [SerializeField] private Camera raycastCamera;
+    [Tooltip("Camera used for click raycasts. When empty, Unity's MainCamera is used.")] [SerializeField]
+    private Camera raycastCamera;
 
     /// <summary>
     /// Physics layers that are allowed to receive the NPC click raycast.
     /// The default value includes every layer for easy setup, but limiting it to NPC layers avoids unrelated colliders being checked first.
     /// </summary>
-    [Tooltip("Layers checked by the NPC click raycast. The default includes everything; use an NPC-only layer for clearer results.")]
-    [SerializeField] private LayerMask npcLayerMask = ~0;
+    [Tooltip(
+        "Layers checked by the NPC click raycast. The default includes everything; use an NPC-only layer for clearer results.")]
+    [SerializeField]
+    private LayerMask npcLayerMask = ~0;
 
     /// <summary>
     /// Maximum length of the pointer ray in Unity world units.
     /// The 100 unit default supports large scenes while still rejecting objects far beyond the playable area.
     /// </summary>
-    [Tooltip("Maximum click-ray distance in Unity world units.")]
-    [SerializeField] private float maxDistance = 100f;
+    [Tooltip("Maximum click-ray distance in Unity world units.")] [SerializeField]
+    private float maxDistance = 100f;
 
     /// <summary>
     /// Shared destination to which an NPC walks before its dialogue opens.
@@ -38,14 +40,16 @@ public class NPCInteractionHandler : MonoBehaviour
     /// </summary>
     [Header("Interaction Anchor")]
     [Tooltip("Scene point approached by an NPC before dialogue opens. Required for direct interactions.")]
-    [SerializeField] private Transform interactionAnchor;
+    [SerializeField]
+    private Transform interactionAnchor;
 
     /// <summary>
     /// Optional transform the NPC faces after reaching the interaction anchor.
     /// When empty, the NPC faces the anchor itself.
     /// </summary>
     [Tooltip("Optional object the NPC faces after arriving. When empty, the interaction anchor is used.")]
-    [SerializeField] private Transform lookAtTarget;
+    [SerializeField]
+    private Transform lookAtTarget;
 
     /// <summary>Registers this handler and finds the main camera if needed.</summary>
     private void Awake()
@@ -55,6 +59,7 @@ public class NPCInteractionHandler : MonoBehaviour
         if (raycastCamera == null)
             raycastCamera = Camera.main;
     }
+
     /// <summary>Moves an NPC to the interaction point and opens the given dialogue.</summary>
     /// <param name="npc">The NPC that should start the interaction.</param>
     /// <param name="dialogueScript">The dialogue to open after the NPC arrives.</param>
@@ -139,7 +144,7 @@ public class NPCInteractionHandler : MonoBehaviour
     {
         if (Mouse.current == null || raycastCamera == null)
             return;
-        
+
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             return;
 

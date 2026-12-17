@@ -11,7 +11,8 @@ public enum Speed
 public enum RecordFormat
 {
     Vinyl,
-    Tape
+    Tape,
+    Cassette
 }
 
 public enum VinylType
@@ -31,31 +32,26 @@ public enum VinylType
 [CreateAssetMenu(fileName = "recordData", menuName = "Zensor/recordData")]
 public class RecordData : ScriptableObject
 {
-    [Header("Metadata")]
-    public string title;
+    [Header("Metadata")] public string title;
     public string author;
     public string album;
     public string year;
+
     /**
      * @brief Background text displayed in the record information panel.
      * The Inspector provides a multiline editing area; empty or whitespace-only
      * values cause RecordInfoUI to display its configured fallback description.
      */
-    [TextArea(4, 12)]
-    public string description;
+    [TextArea(4, 12)] public string description;
 
-    [Header("Visuals")]
-    public Sprite sprite;
+    [Header("Visuals")] public Sprite sprite;
 
-    [Header("Format")]
-    public RecordFormat format = RecordFormat.Vinyl;
+    [Header("Format")] public RecordFormat format = RecordFormat.Vinyl;
     public Speed speed;
 
-    [Header("Vinyl Type")]
-    public VinylType vinylType = VinylType.TwelveInch;
+    [Header("Vinyl Type")] public VinylType vinylType = VinylType.TwelveInch;
 
-    [Header("Tracks")]
-    public List<AudioClip> tracks = new List<AudioClip>();
+    [Header("Tracks")] public List<AudioClip> tracks = new List<AudioClip>();
 
     // Convenience: return the first track for backwards compatibility.
     public AudioClip audioClip => TrackCount > 0 ? tracks[0] : null;
@@ -68,8 +64,7 @@ public class RecordData : ScriptableObject
 
     public int TrackCount => tracks?.Count ?? 0;
 
-    [Header("Textures")]
-    public Texture2D labelFrontTexture;
+    [Header("Textures")] public Texture2D labelFrontTexture;
     public Texture2D labelBackTexture;
     public Texture2D coverFrontTexture;
     public Texture2D coverBackTexture;

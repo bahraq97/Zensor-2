@@ -15,15 +15,19 @@ public class NPCAnimationController : MonoBehaviour
     /// Agent that supplies the real movement speed and desired walking direction.
     /// <see cref="Reset"/> and <see cref="Awake"/> try to find it on the same GameObject when the field is empty.
     /// </summary>
-    [Tooltip("NavMeshAgent used as the source for movement speed and direction. Usually the agent on the same GameObject.")]
-    [SerializeField] private NavMeshAgent agent;
+    [Tooltip(
+        "NavMeshAgent used as the source for movement speed and direction. Usually the agent on the same GameObject.")]
+    [SerializeField]
+    private NavMeshAgent agent;
 
     /// <summary>
     /// Animator that receives the Speed, MoveSpeed, RandomIdle and IsInteracting parameters.
     /// It may be placed on a child object because the animated character model is often below the NPC root.
     /// </summary>
-    [Tooltip("Animator that contains the Speed, MoveSpeed, RandomIdle and IsInteracting parameters. A child Animator is found automatically when empty.")]
-    [SerializeField] private Animator animator;
+    [Tooltip(
+        "Animator that contains the Speed, MoveSpeed, RandomIdle and IsInteracting parameters. A child Animator is found automatically when empty.")]
+    [SerializeField]
+    private Animator animator;
 
     /// <summary>
     /// World movement speed, in Unity units per second, that is treated as the reference speed of the walk clip.
@@ -31,8 +35,10 @@ public class NPCAnimationController : MonoBehaviour
     /// A value of 2 therefore produces a base playback factor of 1 when the agent moves at 2 units per second.
     /// Keep this value above zero. Start with the speed stored in the NPC's normal <see cref="NPCMoodData"/>, then tune the multiplier if the feet still slide.
     /// </summary>
-    [Tooltip("Reference movement speed in units per second. actual agent speed / this value forms the base animation playback speed. Keep above zero.")]
-    [SerializeField] private float referenceWalkSpeed = 2f;
+    [Tooltip(
+        "Reference movement speed in units per second. actual agent speed / this value forms the base animation playback speed. Keep above zero.")]
+    [SerializeField]
+    private float referenceWalkSpeed = 2f;
 
     /// <summary>
     /// Final manual correction for the walk animation playback speed.
@@ -40,8 +46,10 @@ public class NPCAnimationController : MonoBehaviour
     /// Increase this value when the character moves farther than its feet appear to walk. Decrease it when the feet move too quickly for the covered distance.
     /// The default 1.5 is only a starting value because animation clips and character scales can need different corrections; the NPC prefabs may store their own tested values.
     /// </summary>
-    [Tooltip("Manual anti-sliding correction. Higher values move the legs faster; lower values slow them down. Final MoveSpeed = agent speed / reference speed * this multiplier.")]
-    [SerializeField] private float animationSpeedMultiplier = 1.5f;
+    [Tooltip(
+        "Manual anti-sliding correction. Higher values move the legs faster; lower values slow them down. Final MoveSpeed = agent speed / reference speed * this multiplier.")]
+    [SerializeField]
+    private float animationSpeedMultiplier = 1.5f;
 
     /// <summary>Animator parameter receiving raw movement speed for state transitions.</summary>
     private static readonly int SpeedHash = Animator.StringToHash("Speed");

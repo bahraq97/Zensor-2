@@ -6,12 +6,16 @@ public class NPCParsedDialogueChoice
 {
     /// <summary>The answer shown to the player.</summary>
     public string playerText;
+
     /// <summary>The NPC's response.</summary>
     public string npcResponse;
+
     /// <summary>The ID of the next dialogue node.</summary>
     public string nextNodeId;
+
     /// <summary>Whether the dialogue ends after this choice.</summary>
     public bool endsDialogue;
+
     /// <summary>Whether a linked dialogue is opened.</summary>
     public bool opensExternalDialogue;
 

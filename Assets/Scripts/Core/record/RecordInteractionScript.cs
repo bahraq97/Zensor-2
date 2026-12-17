@@ -12,13 +12,13 @@ namespace record
     public class RecordInteractionScript : MonoBehaviour, IVinyl
     {
         /** Data of this record */
-        [Header("Vinyl Data")]
-        [SerializeField] private RecordData data;
+        [Header("Vinyl Data")] [SerializeField]
+        private RecordData data;
 
         /** The disc object inside the sleeve. */
-        [Header("Vinyl Parts")]
-        [SerializeField] private Transform vinylDisc;
-        
+        [Header("Vinyl Parts")] [SerializeField]
+        private Transform vinylDisc;
+
         public RecordData GetData() => data;
         public Transform GetSelectionTransform() => transform;
         public Transform GetVinylDiscTransform() => vinylDisc;

@@ -21,48 +21,55 @@ public class NPCDialogueWindow : MonoBehaviour
     /// <summary>Main UI object that is enabled while any NPC dialogue is visible.</summary>
     [Header("UI")]
     [Tooltip("Top-level dialogue UI object that is shown and hidden by this component.")]
-    [SerializeField] private GameObject root;
+    [SerializeField]
+    private GameObject root;
 
     /// <summary>Text element used for NPC lines and short reaction messages.</summary>
-    [Tooltip("TextMeshPro element that displays the current NPC line or reaction.")]
-    [SerializeField] private TMP_Text npcText;
+    [Tooltip("TextMeshPro element that displays the current NPC line or reaction.")] [SerializeField]
+    private TMP_Text npcText;
 
     /// <summary>Parent transform under which generated player choices are placed.</summary>
     [Tooltip("Container for generated player-choice objects. Existing children are removed when choices are rebuilt.")]
-    [SerializeField] private Transform choicesParent;
+    [SerializeField]
+    private Transform choicesParent;
 
     /// <summary>
     /// Text prefab cloned for every player choice.
     /// The generated object receives a <see cref="DialogueChoiceClickHandler"/> at runtime, so it must support pointer events.
     /// </summary>
-    [Tooltip("TMP text prefab cloned for each player choice. It must be visible under the choices parent and receive pointer events.")]
-    [SerializeField] private TMP_Text choiceTextPrefab;
+    [Tooltip(
+        "TMP text prefab cloned for each player choice. It must be visible under the choices parent and receive pointer events.")]
+    [SerializeField]
+    private TMP_Text choiceTextPrefab;
 
     /// <summary>Optional button that closes the full conversation through <see cref="CloseConversation"/>.</summary>
-    [Tooltip("Optional button used to close the current conversation.")]
-    [SerializeField] private Button closeButton;
+    [Tooltip("Optional button used to close the current conversation.")] [SerializeField]
+    private Button closeButton;
 
     /// <summary>RectTransform whose height changes between conversation and reaction modes.</summary>
     [Tooltip("Dialogue window RectTransform whose height is changed for conversations and short reactions.")]
-    [SerializeField] private RectTransform windowRect;
+    [SerializeField]
+    private RectTransform windowRect;
 
     /// <summary>UI group containing the player-choice controls, hidden for short reactions.</summary>
-    [Tooltip("UI group containing player choices. It is hidden while a short reaction is displayed.")]
-    [SerializeField] private GameObject choicesArea;
+    [Tooltip("UI group containing player choices. It is hidden while a short reaction is displayed.")] [SerializeField]
+    private GameObject choicesArea;
 
     /// <summary>
     /// Window height in Canvas units during a full conversation.
     /// The 400 unit default leaves space for both the NPC line and multiple player choices.
     /// </summary>
-    [Tooltip("Window height in Canvas units during a full conversation. It should leave enough room for the available choices.")]
-    [SerializeField] private float conversationHeight = 400f;
+    [Tooltip(
+        "Window height in Canvas units during a full conversation. It should leave enough room for the available choices.")]
+    [SerializeField]
+    private float conversationHeight = 400f;
 
     /// <summary>
     /// Window height in Canvas units for a short reaction without choices.
     /// The smaller 180 unit default avoids leaving an empty choice area below a single line.
     /// </summary>
-    [Tooltip("Window height in Canvas units for short reactions without player choices.")]
-    [SerializeField] private float reactionHeight = 180f;
+    [Tooltip("Window height in Canvas units for short reactions without player choices.")] [SerializeField]
+    private float reactionHeight = 180f;
 
     /// <summary>
     /// Number of seconds a reaction remains visible when no custom duration is supplied.
@@ -70,7 +77,8 @@ public class NPCDialogueWindow : MonoBehaviour
     /// </summary>
     [Header("Reaction Dialogue")]
     [Tooltip("Seconds before a short reaction hides automatically. Full conversations are not affected.")]
-    [SerializeField] private float defaultReactionDuration = 8f;
+    [SerializeField]
+    private float defaultReactionDuration = 8f;
 
     /// <summary>
     /// Whether NPC text is revealed one character at a time.
@@ -78,15 +86,16 @@ public class NPCDialogueWindow : MonoBehaviour
     /// </summary>
     [Header("Typing")]
     [Tooltip("Reveals NPC text one character at a time. Disable to display each complete line immediately.")]
-    [SerializeField] private bool useTypingAnimation = false;
+    [SerializeField]
+    private bool useTypingAnimation = false;
 
     /// <summary>
     /// Number of characters revealed per second while typing animation is enabled.
     /// The 40 character default is readable but still faster than normal speech; larger values finish sooner.
     /// This value must stay above zero because it is used as a divisor for the delay between characters.
     /// </summary>
-    [Tooltip("Characters shown per second by the typing effect. Higher is faster. Keep above zero.")]
-    [SerializeField] private float charactersPerSecond = 40f;
+    [Tooltip("Characters shown per second by the typing effect. Higher is faster. Keep above zero.")] [SerializeField]
+    private float charactersPerSecond = 40f;
 
     /// <summary>NPC currently speaking in a full conversation or named reaction.</summary>
     private NPCController currentNPC;

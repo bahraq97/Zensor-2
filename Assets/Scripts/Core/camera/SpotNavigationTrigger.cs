@@ -11,6 +11,7 @@ namespace Core.camera
     {
         /** The spot the camera moves to when this trigger is clicked. */
         [SerializeField] private CameraSpot targetSpot;
+
         /** Routes to the target spot, one for each start spot. */
         [SerializeField] private CameraRoute[] routes;
 
@@ -37,7 +38,9 @@ namespace Core.camera
         {
             if (string.IsNullOrWhiteSpace(currentSpotId))
             {
-                Debug.LogError($"{nameof(SpotNavigationTrigger)} on {name} cannot find a route because currentSpotId is empty.", this);
+                Debug.LogError(
+                    $"{nameof(SpotNavigationTrigger)} on {name} cannot find a route because currentSpotId is empty.",
+                    this);
                 return null;
             }
 

@@ -187,16 +187,16 @@ namespace record
             Mouse mouse = Mouse.current;
             if (targetCamera == null || mouse == null)
                 return null;
-            
+
             Physics.SyncTransforms();
 
             Ray ray = targetCamera.ScreenPointToRay(mouse.position.ReadValue());
             if (!Physics.Raycast(
-                ray,
-                out RaycastHit hit,
-                rayDistance,
-                GetBlockingLayerMask(),
-                QueryTriggerInteraction.Ignore))
+                    ray,
+                    out RaycastHit hit,
+                    rayDistance,
+                    GetBlockingLayerMask(),
+                    QueryTriggerInteraction.Ignore))
             {
                 return null;
             }

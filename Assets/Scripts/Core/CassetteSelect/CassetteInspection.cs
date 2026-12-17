@@ -1,3 +1,4 @@
+using Core.camera;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,44 +6,69 @@ namespace Core.CassetteSelect
 {
     public class CassetteInspection : MonoBehaviour
     {
-        [Header("Verbindung zur Station")] 
-        [SerializeField] private CameraStation parentStation;
+        [Header("Team-System Integration")] [SerializeField]
+        private SpotManager spotManager;
 
-        [Header("Inspection")] 
-        [SerializeField] private Transform inspectPoint; // Empty vor der Main Camera
+        [SerializeField] private CameraSpot owningSpot;
+        [SerializeField] private Camera targetCamera;
+        [SerializeField] private CassetteSelectController cassetteSelectController;
+
+        [Header("Inspection")] [SerializeField]
+        private Transform inspectPoint;
 
         [SerializeField] private float moveSpeed = 8f;
         [SerializeField] private float rotateSpeed = 0.4f;
 
-        [Header("Deckel & Kassette")] 
-        [SerializeField] private Transform lidTransform;
+        [Header("Lid & Cassette")] [SerializeField]
+        private Transform lidTransform;
 
         [SerializeField] private Transform cassetteTransform;
-        [SerializeField] private Transform cassetteInspectPoint; // Optional: Näherer Punkt für die Kassette allein
+        [SerializeField] private Transform cassetteInspectPoint;
         [SerializeField] private float openAngle = 90f;
         [SerializeField] private float openSpeed = 5f;
+
+        [Header("UI & Daten")] [SerializeField]
+        private RecordInfoUI recordInfoUI;
+
+        [SerializeField] private CassetteInformation cassetteDataProvider;
 
         private bool isInspecting = false;
         private bool isLidOpen = false;
         private bool isCassetteTaken = false;
 
         // Ursprungsdaten Case
-        private Vector3 originalPos;
-        private Quaternion originalRot;
+        private Vector3 oldPos;
+        private Quaternion oldRot;
         private Quaternion targetInspectRot;
 
         // Ursprungsdaten Deckel & Kassette
         private Quaternion closedLidRot;
         private Quaternion openLidRot;
-        private Transform originalCassetteParent;
-        private Vector3 originalCassetteLocalPos;
-        private Quaternion originalCassetteLocalRot;
+        private Transform oldCassetteParent;
+        private Vector3 oldCassetteLocalPos;
+        private Quaternion oldCassetteLocalRot;
         private Quaternion targetCassetteRot;
 
-        void Start()
+        private void Awake()
         {
-            originalPos = transform.position;
-            originalRot = transform.rotation;
+            if (targetCamera == null) targetCamera = Camera.main;
+            if (spotManager == null) spotManager = FindFirstObjectByType<SpotManager>();
+            if (owningSpot == null) owningSpot = GetComponentInParent<CameraSpot>();
+
+            if (recordInfoUI == null)
+                recordInfoUI = FindFirstObjectByType<RecordInfoUI>(FindObjectsInactive.Include);
+
+            if (cassetteDataProvider == null)
+                cassetteDataProvider = GetComponent<CassetteInformation>();
+
+            if (cassetteSelectController == null)
+                cassetteSelectController = FindFirstObjectByType<CassetteSelectController>();
+        }
+
+        private void Start()
+        {
+            oldPos = transform.position;
+            oldRot = transform.rotation;
 
             if (lidTransform != null)
             {
@@ -52,22 +78,34 @@ namespace Core.CassetteSelect
 
             if (cassetteTransform != null)
             {
-                // Speichert den exakten Platz der Kassette in den Halterungen des Deckels
-                originalCassetteParent = cassetteTransform.parent;
-                originalCassetteLocalPos = cassetteTransform.localPosition;
-                originalCassetteLocalRot = cassetteTransform.localRotation;
+                oldCassetteParent = cassetteTransform.parent;
+                oldCassetteLocalPos = cassetteTransform.localPosition;
+                oldCassetteLocalRot = cassetteTransform.localRotation;
             }
         }
 
-        void Update()
+        private void Update()
         {
-            if (Mouse.current == null) return;
-            if (parentStation && !parentStation.IsAtStation) return;
+            // 1. Prüfen, ob wir überhaupt am richtigen CameraSpot sind
+            if (!IsOwningSpotActive())
+            {
+                if (isInspecting) StopInspection();
+                return;
+            }
 
-            // 1. Linksklick-Logik
+            if (Mouse.current == null) return;
+
+            // 2. Linksklick-Logik
             if (Mouse.current.leftButton.wasPressedThisFrame)
             {
-                Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+                // Wenn nicht am Inspizieren: GlobalInteractionState respektieren (wie RecordBoxSelector)
+                if (!isInspecting && GlobalInteractionState.Instance != null &&
+                    GlobalInteractionState.Instance.IsInteractionBlocked)
+                {
+                    return;
+                }
+
+                Ray ray = targetCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
                 if (Physics.Raycast(ray, out RaycastHit hit))
                 {
                     bool hitCassette = cassetteTransform != null &&
@@ -81,64 +119,64 @@ namespace Core.CassetteSelect
                     }
                     else if (isInspecting && !isCassetteTaken)
                     {
-                        // Wenn der Deckel offen ist und direkt auf die Kassette geklickt wird -> Rausholen!
                         if (isLidOpen && hitCassette)
                         {
                             TakeOutCassette();
                         }
-                        // Sonst Deckel auf- oder zuklappen
                         else if (hitCase)
                         {
                             isLidOpen = !isLidOpen;
+                            if (cassetteSelectController != null)
+                                cassetteSelectController.SetLidOpen(isLidOpen);
                         }
                     }
                 }
             }
 
-            // 2. Skyrim-Rotation mit rechter Maustaste (dreht jeweils das aktive Objekt)
+            // 3. Skyrim-Rotation mit rechter Maustaste
             if (isInspecting && Mouse.current.rightButton.isPressed)
             {
                 Vector2 delta = Mouse.current.delta.ReadValue();
-                Transform cam = Camera.main.transform;
+                Transform cam = targetCamera.transform;
 
                 if (isCassetteTaken)
                 {
-                    // Dreht nur die herausgenommene Kassette
                     targetCassetteRot = Quaternion.AngleAxis(-delta.x * rotateSpeed, cam.up) * targetCassetteRot;
                     targetCassetteRot = Quaternion.AngleAxis(delta.y * rotateSpeed, cam.right) * targetCassetteRot;
                 }
                 else
                 {
-                    // Dreht das komplette Case
                     targetInspectRot = Quaternion.AngleAxis(-delta.x * rotateSpeed, cam.up) * targetInspectRot;
                     targetInspectRot = Quaternion.AngleAxis(delta.y * rotateSpeed, cam.right) * targetInspectRot;
                 }
             }
 
-            // 3. Schrittweises Zurücklegen mit ESC
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            // 4. Schrittweises Zurücklegen mit ESC (nur solange inspiziert wird; Spot-Verlassen regelt SpotManager)
+            if (isInspecting && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 if (isCassetteTaken) PutCassetteBack();
-                else if (isInspecting) StopInspection();
-                else if (parentStation != null) parentStation.LeaveStation();
+                else StopInspection();
             }
 
-            // 4. Bewegungen & Animationen ausführen
             UpdateTransforms();
+        }
+
+        private bool IsOwningSpotActive()
+        {
+            if (spotManager == null || owningSpot == null) return true;
+            return spotManager.IsCurrentSpot(owningSpot);
         }
 
         private void UpdateTransforms()
         {
-            // Case-Bewegung (weicht leicht nach unten/hinten aus, wenn die Kassette allein betrachtet wird)
-            Vector3 goalPos = isInspecting ? inspectPoint.position : originalPos;
-            if (isCassetteTaken) goalPos += -Camera.main.transform.up * 3.18f; // Case sinkt leicht ab
+            Vector3 goalPos = isInspecting ? inspectPoint.position : oldPos;
+            if (isCassetteTaken) goalPos += -targetCamera.transform.up * 3.18f;
 
-            Quaternion goalRot = isInspecting ? targetInspectRot : originalRot;
+            Quaternion goalRot = isInspecting ? targetInspectRot : oldRot;
 
             transform.position = Vector3.Lerp(transform.position, goalPos, Time.deltaTime * moveSpeed);
             transform.rotation = Quaternion.Slerp(transform.rotation, goalRot, Time.deltaTime * moveSpeed);
 
-            // Deckel-Rotation
             if (lidTransform != null)
             {
                 Quaternion goalLid = isLidOpen ? openLidRot : closedLidRot;
@@ -146,7 +184,6 @@ namespace Core.CassetteSelect
                     Quaternion.Slerp(lidTransform.localRotation, goalLid, Time.deltaTime * openSpeed);
             }
 
-            // Kassette schwebt vor die Kamera, wenn sie herausgenommen wurde
             if (isCassetteTaken && cassetteTransform != null)
             {
                 Transform targetPoint = cassetteInspectPoint != null ? cassetteInspectPoint : inspectPoint;
@@ -159,28 +196,42 @@ namespace Core.CassetteSelect
 
         public void TakeOutCassette()
         {
-            Debug.Log("Taking out cassette");
             isCassetteTaken = true;
-            // Aus der Deckel-Hierarchie lösen, damit sie sich frei bewegen kann
             cassetteTransform.SetParent(null);
 
             Transform targetPoint = cassetteInspectPoint != null ? cassetteInspectPoint : inspectPoint;
             targetCassetteRot = targetPoint.rotation;
+            
+            if (cassetteSelectController != null)
+                cassetteSelectController.SetCassetteTaken(true);
         }
 
         public void PutCassetteBack()
         {
             isCassetteTaken = false;
-            // Wieder exakt in die Halterung des Deckels einhängen
-            cassetteTransform.SetParent(originalCassetteParent);
-            cassetteTransform.localPosition = originalCassetteLocalPos;
-            cassetteTransform.localRotation = originalCassetteLocalRot;
+            cassetteTransform.SetParent(oldCassetteParent);
+            cassetteTransform.localPosition = oldCassetteLocalPos;
+            cassetteTransform.localRotation = oldCassetteLocalRot;
+            if (cassetteSelectController != null)
+                cassetteSelectController.SetCassetteTaken(false);
         }
 
         private void StartInspection()
         {
             isInspecting = true;
             targetInspectRot = inspectPoint.rotation;
+
+            if (cassetteSelectController != null)
+                cassetteSelectController.RegisterInspection(this);
+
+            if (GlobalInteractionState.Instance != null)
+                GlobalInteractionState.Instance.BlockInteractions();
+            
+            if (cassetteSelectController != null)
+            {
+                RecordData data = cassetteDataProvider != null ? cassetteDataProvider.GetData() : null;
+                cassetteSelectController.RegisterInspection(this, data);
+            }
         }
 
         private void StopInspection()
@@ -188,6 +239,15 @@ namespace Core.CassetteSelect
             if (isCassetteTaken) PutCassetteBack();
             isInspecting = false;
             isLidOpen = false;
+
+            if (cassetteSelectController != null)
+                cassetteSelectController.UnregisterInspection(this);
+
+            if (GlobalInteractionState.Instance != null)
+                GlobalInteractionState.Instance.UnblockInteractions();
         }
+        
+        
+        public void StopInspectionFromUI() => StopInspection();
     }
 }

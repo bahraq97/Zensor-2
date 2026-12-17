@@ -35,54 +35,61 @@ namespace recordPlayer
         private class VinylVariant
         {
             public VinylType type;
+
             [Tooltip("The vinyl model on the platter for this size.")]
             public Transform vinyl;
+
             [Tooltip("Tonearm angle at the start of the record (outer edge).")]
             public float armPlayAngle = 45f;
+
             [Tooltip("Tonearm angle at the end of the record (inner groove).")]
             public float armEndAngle = 80f;
 
-            [Header("Cover (next to the player)")]
-            public GameObject coverObject;
+            [Header("Cover (next to the player)")] public GameObject coverObject;
             public Renderer coverRenderer;
 
             /// All renderers of the disc model, cached so visibility can be toggled cheaply.
             [System.NonSerialized] public Renderer[] renderers;
+
             /// The renderer named "LabelFront", used to swap the record's label texture.
             [System.NonSerialized] public Renderer labelRenderer;
         }
 
-        [Header("References")]
-        [SerializeField] private AudioSource audioSource;
+        [Header("References")] [SerializeField]
+        private AudioSource audioSource;
 
-        [Header("Record")]
-        [SerializeField] private RecordData currentRecord;
+        [Header("Record")] [SerializeField] private RecordData currentRecord;
 
-        [Header("Animation")]
-        [SerializeField] private Transform toneArmPivot;
+        [Header("Animation")] [SerializeField] private Transform toneArmPivot;
         [SerializeField] private Transform platter;
         [SerializeField] private Vector3 vinylRotationAxis = Vector3.up;
         [SerializeField] private float armRestAngle = 0f;
         [SerializeField] private float armMoveSpeed = 1.5f;
 
-        [Header("Vinyl Variants")]
-        [SerializeField] private VinylVariant twelveInch;
+        [Header("Vinyl Variants")] [SerializeField]
+        private VinylVariant twelveInch;
+
         [SerializeField] private VinylVariant sevenInch;
 
         /// Zero-based index of the track currently selected for playback.
         public int CurrentTrackIndex => _currentTrackIndex;
+
         /// Number of tracks on the loaded record, or 0 when none is loaded.
         public int TrackCount => currentRecord?.TrackCount ?? 0;
+
         /// Name of the current track's AudioClip, or empty when none is loaded.
         public string CurrentTrackName => currentRecord?.GetTrack(_currentTrackIndex)?.name ?? "";
 
         private bool _isPlaying;
         private int _currentTrackIndex;
         private float _currentRPM = 33f;
+
         /// Total length of all tracks on the loaded record; used to map arm angle to progress.
         private float _totalDuration;
+
         /// Summed length of all tracks before the current one; offsets the arm for multi-track records.
         private float _playedBeforeCurrentTrack;
+
         /// The size variant matching the loaded record; null when nothing is loaded.
         private VinylVariant _activeVariant;
 

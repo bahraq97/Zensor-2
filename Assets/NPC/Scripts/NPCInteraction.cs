@@ -10,8 +10,7 @@ public abstract class NPCInteraction : ScriptableObject
     /// Label written onto the generated interaction-menu button.
     /// The default keeps a newly created asset visible before a custom label is entered.
     /// </summary>
-    [Header("Interaction")]
-    [Tooltip("Label shown on the generated interaction-menu button.")]
+    [Header("Interaction")] [Tooltip("Label shown on the generated interaction-menu button.")]
     public string interactionName = "Interaction";
 
     /// <summary>Runs this interaction for the given NPC.</summary>

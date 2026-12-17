@@ -8647,10 +8647,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!1 &1156651462
 GameObject:
   m_ObjectHideFlags: 0
@@ -14243,10 +14240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 1
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!1 &1870742021
 GameObject:
   m_ObjectHideFlags: 0
@@ -15207,65 +15201,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2001675126}
   m_Mesh: {fileID: -5495902117074765545, guid: 4e57e4aa289f4c24c9d06120ff9c77d7, type: 3}
---- !u!1001 &2005749567
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -4.6269617
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.00000007475987
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -4.770471
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-      propertyPath: m_Name
-      value: tischregal_records
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 8416272007918961125, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-    - {fileID: 65702495048144492, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d4c503409c5d4514094ab3dc11ba15b4, type: 3}
 --- !u!1 &2010209052
 GameObject:
   m_ObjectHideFlags: 0
@@ -16320,7 +16255,6 @@ SceneRoots:
   - {fileID: 1047058347}
   - {fileID: 1259456461}
   - {fileID: 1816909479}
-  - {fileID: 2005749567}
   - {fileID: 974522491}
   - {fileID: 1472287164}
   - {fileID: 225412332}

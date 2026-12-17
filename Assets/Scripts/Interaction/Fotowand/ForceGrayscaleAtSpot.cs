@@ -16,6 +16,7 @@ public class ForceGrayscaleAtSpot : MonoBehaviour
 {
     /// <summary>Camera spot of the wall this poster belongs to. Defaults to the parent <see cref="CameraSpot"/>.</summary>
     [SerializeField] private CameraSpot owningSpot;
+
     /// <summary>Used to check the player's current spot. Found automatically if empty.</summary>
     [SerializeField] private SpotManager spotManager;
 

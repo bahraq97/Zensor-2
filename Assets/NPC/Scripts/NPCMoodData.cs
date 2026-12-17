@@ -45,7 +45,6 @@ public class NPCMoodData
     /// Yellow is the default because it remains visible against many scene backgrounds.
     /// This value does not change the NPC model in the built game.
     /// </summary>
-    [Header("Debug")]
-    [Tooltip("Scene-view color for patrol Gizmos in this mood. It does not change the NPC model.")]
+    [Header("Debug")] [Tooltip("Scene-view color for patrol Gizmos in this mood. It does not change the NPC model.")]
     public Color gizmoColor = Color.yellow;
 }

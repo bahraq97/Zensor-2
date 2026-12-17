@@ -14,22 +14,27 @@ public class NPCInteractionMenu : MonoBehaviour
     /// <summary>Top-level menu object that is enabled only while the interaction menu is open.</summary>
     [Header("UI")]
     [Tooltip("Top-level interaction menu object that is shown and hidden by this component.")]
-    [SerializeField] private GameObject root;
+    [SerializeField]
+    private GameObject root;
 
     /// <summary>Parent transform that receives all generated interaction buttons.</summary>
-    [Tooltip("Container under which interaction buttons are generated. Its children are removed whenever the menu is rebuilt.")]
-    [SerializeField] private Transform buttonParent;
+    [Tooltip(
+        "Container under which interaction buttons are generated. Its children are removed whenever the menu is rebuilt.")]
+    [SerializeField]
+    private Transform buttonParent;
 
     /// <summary>
     /// Button prefab cloned once for every non-null <see cref="NPCInteraction"/> in the NPC profile.
     /// It should contain a TMP_Text child because the interaction name is written there.
     /// </summary>
-    [Tooltip("Button prefab used for each interaction. It should contain a TextMeshPro text child for the interaction name.")]
-    [SerializeField] private Button buttonPrefab;
+    [Tooltip(
+        "Button prefab used for each interaction. It should contain a TextMeshPro text child for the interaction name.")]
+    [SerializeField]
+    private Button buttonPrefab;
 
     /// <summary>Optional message shown when the selected NPC profile contains no interactions.</summary>
-    [Tooltip("Optional message shown when the NPC profile has no interaction entries.")]
-    [SerializeField] private TMP_Text emptyText;
+    [Tooltip("Optional message shown when the NPC profile has no interaction entries.")] [SerializeField]
+    private TMP_Text emptyText;
 
     /// <summary>NPC whose profile currently supplies the menu entries.</summary>
     private NPCController currentNPC;
@@ -78,10 +83,7 @@ public class NPCInteractionMenu : MonoBehaviour
                 if (text != null)
                     text.text = interaction.interactionName;
 
-                button.onClick.AddListener(() =>
-                {
-                    interaction.Execute(currentNPC);
-                });
+                button.onClick.AddListener(() => { interaction.Execute(currentNPC); });
             }
         }
 

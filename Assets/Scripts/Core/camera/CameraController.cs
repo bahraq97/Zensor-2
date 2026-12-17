@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Core.VinylSelect;
+using Core.CassetteSelect;
 
 namespace camera
 {
@@ -16,13 +17,18 @@ namespace camera
     {
         /** How fast the camera moves with WASD. */
         public float moveSpeed = 2f;
+
         /** How fast the camera turns with the mouse. */
         public float lookSpeed = 0.1f;
+
         /** Used to block looking around while a vinyl is inspected. */
         [SerializeField] private VinylSelectController vinylSelectController;
 
+        [SerializeField] private CassetteSelectController cassetteSelectController;
+
         /** Current up and down rotation. */
         private float _pitch;
+
         /** Current left and right rotation. */
         private float _yaw;
 
@@ -34,6 +40,9 @@ namespace camera
 
             if (vinylSelectController == null)
                 vinylSelectController = FindFirstObjectByType<VinylSelectController>();
+
+            if (cassetteSelectController == null)
+                cassetteSelectController = FindFirstObjectByType<CassetteSelectController>();
         }
 
         /** Moves and turns the camera every frame. */
@@ -63,6 +72,7 @@ namespace camera
             var mouse = Mouse.current;
             if (mouse == null || !mouse.rightButton.isPressed) return;
             if (IsVinylInspectionRotationState()) return;
+            if (cassetteSelectController != null && cassetteSelectController.IsInspectingAnyCassette) return;
 
             Vector2 delta = mouse.delta.ReadValue();
             _yaw += delta.x * lookSpeed;

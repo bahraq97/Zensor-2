@@ -16,10 +16,11 @@ namespace Core.VinylSelect
         [SerializeField] private LayerMask vinylLayer = ~0;
         [SerializeField] private float rayDistance = 100f;
 
-        [Header("Drag")]
-        [SerializeField] private float localUnitsPerPixel = 0.001f;
-        [FormerlySerializedAs("focusedDistance")]
-        [SerializeField] private float twelveInchFocusedDistance = 0.6f;
+        [Header("Drag")] [SerializeField] private float localUnitsPerPixel = 0.001f;
+
+        [FormerlySerializedAs("focusedDistance")] [SerializeField]
+        private float twelveInchFocusedDistance = 0.6f;
+
         [SerializeField] private float sevenInchFocusedDistance = 0.35f;
         [SerializeField, Range(0f, 1f)] private float completionThreshold = 0.6f;
 

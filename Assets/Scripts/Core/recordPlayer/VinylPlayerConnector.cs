@@ -18,15 +18,16 @@ namespace recordPlayer
      */
     public class VinylPlayerConnector : MonoBehaviour
     {
-        [Header("Assign in Inspector")]
-        [SerializeField] private RecordPlayerController recordPlayer;
+        [Header("Assign in Inspector")] [SerializeField]
+        private RecordPlayerController recordPlayer;
+
         [SerializeField] private CameraSpot playerSpot;
         [SerializeField] private CameraSpot browsingSpot;
         [SerializeField] private CameraRoute routeToPlayer;
         [SerializeField] private CameraRoute routeToBrowsing;
 
-        [Header("Auto-found at runtime - leave empty")]
-        [SerializeField] private VinylSelectController selectController;
+        [Header("Auto-found at runtime - leave empty")] [SerializeField]
+        private VinylSelectController selectController;
 
         private bool _isExiting;
 

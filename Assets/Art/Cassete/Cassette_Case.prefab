@@ -645,6 +645,8 @@ GameObject:
   - component: {fileID: 586766045843621890}
   - component: {fileID: 3772439841989596860}
   - component: {fileID: 2467615899481481931}
+  - component: {fileID: 1950907696885246642}
+  - component: {fileID: 2816441018402567655}
   m_Layer: 0
   m_Name: Cassette_Case
   m_TagString: Untagged
@@ -680,7 +682,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02496fceab84dfb45890c7930c7c570f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Core.CassetteSelect.CassetteInspection
-  parentStation: {fileID: 0}
+  spotManager: {fileID: 0}
+  owningSpot: {fileID: 0}
+  targetCamera: {fileID: 0}
   inspectPoint: {fileID: 0}
   moveSpeed: 8
   rotateSpeed: 0.4
@@ -710,6 +714,33 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.11528041, y: 0.08245834, z: 0.020183485}
   m_Center: {x: 0.00035481653, y: 0.00049217546, z: -0.00003961722}
+--- !u!114 &1950907696885246642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3910349294180580607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
+  includeChildRenderers: 1
+--- !u!114 &2816441018402567655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3910349294180580607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 655a54e41a107424b9867b061fb5ab15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::record.RecordInteractionScript
+  data: {fileID: 0}
+  vinylDisc: {fileID: 0}
 --- !u!1 &4043904464008573375
 GameObject:
   m_ObjectHideFlags: 0

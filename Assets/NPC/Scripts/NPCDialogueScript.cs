@@ -15,8 +15,7 @@ public class NPCDialogueScript : ScriptableObject
     /// A complete conversation normally starts with a ::start node and can contain NPC lines, player choices, links, endings and external links.
     /// The large text area only makes editing easier and does not change parsing.
     /// </summary>
-    [TextArea(20, 80)]
-    [Tooltip("Dialogue source text. A normal conversation requires a ::start node.")]
+    [TextArea(20, 80)] [Tooltip("Dialogue source text. A normal conversation requires a ::start node.")]
     public string dialogueText;
 
     /// <summary>

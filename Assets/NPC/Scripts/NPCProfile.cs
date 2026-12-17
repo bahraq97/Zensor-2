@@ -12,8 +12,7 @@ public class NPCProfile : ScriptableObject
     /// Name used in dialogue labels and debug messages.
     /// The default makes an incomplete profile obvious instead of displaying an empty name.
     /// </summary>
-    [Header("Identity")]
-    [Tooltip("Readable NPC name used in dialogue labels and debug messages.")]
+    [Header("Identity")] [Tooltip("Readable NPC name used in dialogue labels and debug messages.")]
     public string npcName = "Unnamed NPC";
 
     /// <summary>
@@ -37,8 +36,7 @@ public class NPCProfile : ScriptableObject
     /// Reusable actions shown by <see cref="NPCInteractionMenu"/>.
     /// Null entries are skipped. An empty list causes the menu's empty message to be shown.
     /// </summary>
-    [Header("Interactions")]
-    [Tooltip("Actions shown in the NPC interaction menu. Null entries are ignored.")]
+    [Header("Interactions")] [Tooltip("Actions shown in the NPC interaction menu. Null entries are ignored.")]
     public List<NPCInteraction> interactions = new List<NPCInteraction>();
 
     /// <summary>
@@ -46,6 +44,7 @@ public class NPCProfile : ScriptableObject
     /// This is separate from the optional automatic welcome dialogue stored on NPCController.
     /// </summary>
     [Header("Dialogue Script")]
-    [Tooltip("Dialogue opened by a normal player interaction. The automatic welcome dialogue is configured on NPCController.")]
+    [Tooltip(
+        "Dialogue opened by a normal player interaction. The automatic welcome dialogue is configured on NPCController.")]
     public NPCDialogueScript defaultDialogueScript;
 }

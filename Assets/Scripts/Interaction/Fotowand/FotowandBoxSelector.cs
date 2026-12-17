@@ -25,26 +25,28 @@ namespace Core.FotowandSelect
     public class FotowandBoxSelector : MonoBehaviour
     {
         /// <summary>Camera used for the raycast. Defaults to <c>Camera.main</c>.</summary>
-        [Header("References")]
-        [SerializeField] private Camera targetCamera;
+        [Header("References")] [SerializeField]
+        private Camera targetCamera;
+
         /// <summary>Info panel opened on click.</summary>
         [SerializeField] private FotowandUI fotowandUI;
 
         /// <summary>Layers that are checked for posters.</summary>
-        [Header("Raycast")]
-        [SerializeField] private LayerMask fotowandLayer = ~0;
+        [Header("Raycast")] [SerializeField] private LayerMask fotowandLayer = ~0;
+
         /// <summary>Maximum raycast distance.</summary>
         [SerializeField] private float rayDistance = 100f;
 
         /// <summary>Used to check which spot the player is currently at.</summary>
-        [Header("Spot Guard")]
-        [SerializeField] private SpotManager spotManager;
+        [Header("Spot Guard")] [SerializeField]
+        private SpotManager spotManager;
+
         /// <summary>The camera spot of this wall. Defaults to the parent <see cref="CameraSpot"/>.</summary>
         [SerializeField] private CameraSpot owningSpot;
 
         /// <summary>Spot navigation raycaster that is disabled while the UI is open.</summary>
-        [Header("Global Navigation Lock")]
-        [SerializeField] private SpotInputRaycaster spotInputRaycaster;
+        [Header("Global Navigation Lock")] [SerializeField]
+        private SpotInputRaycaster spotInputRaycaster;
 
         private bool wasUiOpen;
         private IFotowand hoveredFotowand;

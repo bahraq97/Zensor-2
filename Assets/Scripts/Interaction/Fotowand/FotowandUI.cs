@@ -16,34 +16,34 @@ using TMPro;
 public class FotowandUI : MonoBehaviour
 {
     /// <summary>Root object of the panel; toggled on open/close.</summary>
-    [Header("Panel Root")]
-    public GameObject panel;
+    [Header("Panel Root")] public GameObject panel;
 
     /// <summary>Main photo image.</summary>
-    [Header("Main Photo")]
-    public Image photoImage;
+    [Header("Main Photo")] public Image photoImage;
+
     /// <summary>Title text.</summary>
     public TextMeshProUGUI titleText;
+
     /// <summary>Short description text.</summary>
     public TextMeshProUGUI descriptionText;
 
     /// <summary>Container of the optional extra info section; hidden if the data has no extra info.</summary>
-    [Header("Extra Info Section")]
-    public GameObject extraInfoSection;
+    [Header("Extra Info Section")] public GameObject extraInfoSection;
+
     /// <summary>Heading of the extra info section.</summary>
     public TextMeshProUGUI extraInfoTitleText;
+
     /// <summary>Long-form text of the extra info section.</summary>
     public TextMeshProUGUI extraInfoContentText;
+
     /// <summary>Optional image of the extra info section.</summary>
     public Image extraInfoImage;
 
     /// <summary>Legacy "Press [E]" hint from the old proximity-based version. Optional.</summary>
-    [Header("Interaction Hint")]
-    public TextMeshProUGUI hintText;
+    [Header("Interaction Hint")] public TextMeshProUGUI hintText;
 
     /// <summary>Button that closes the panel.</summary>
-    [Header("Close Button")]
-    public Button closeButton;
+    [Header("Close Button")] public Button closeButton;
 
     // Found automatically by GameObject name, because the HomeButton lives in
     // the 'main' scene while this Canvas lives in the 'FW' scene
@@ -74,7 +74,7 @@ public class FotowandUI : MonoBehaviour
             emergencyButton = homeButtonObj.GetComponent<Button>();
     }
 
- 
+
     /// <summary>
     /// Fills the panel with the given data, shows it and blocks other interactions.
     /// </summary>

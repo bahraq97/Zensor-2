@@ -16,7 +16,8 @@ public class NPCAmbientSpeech : MonoBehaviour
     /// </summary>
     [Header("References")]
     [Tooltip("NPC that should speak. The NPCController on this GameObject is used automatically when empty.")]
-    [SerializeField] private NPCController npc;
+    [SerializeField]
+    private NPCController npc;
 
     /// <summary>
     /// Transform used to measure the distance to the player.
@@ -24,7 +25,8 @@ public class NPCAmbientSpeech : MonoBehaviour
     /// Ambient speech remains disabled when no transform is assigned.
     /// </summary>
     [Tooltip("Player or camera transform used for the distance check. Ambient speech cannot run while this is empty.")]
-    [SerializeField] private Transform playerAnchor;
+    [SerializeField]
+    private Transform playerAnchor;
 
     /// <summary>
     /// Maximum world-space distance at which ambient lines may be spoken.
@@ -32,7 +34,8 @@ public class NPCAmbientSpeech : MonoBehaviour
     /// </summary>
     [Header("Detection")]
     [Tooltip("Maximum distance from the player for ambient speech. Measured in Unity world units.")]
-    [SerializeField] private float triggerDistance = 2.5f;
+    [SerializeField]
+    private float triggerDistance = 2.5f;
 
     /// <summary>
     /// Minimum time in seconds between two ambient lines.
@@ -40,7 +43,8 @@ public class NPCAmbientSpeech : MonoBehaviour
     /// This cooldown starts only after a valid line was spoken.
     /// </summary>
     [Tooltip("Minimum seconds between spoken ambient lines. The timer starts after a valid line is spoken.")]
-    [SerializeField] private float cooldownSeconds = 12f;
+    [SerializeField]
+    private float cooldownSeconds = 12f;
 
     /// <summary>
     /// Chance of speaking during one eligible check, written as a value from 0 to 1.
@@ -48,15 +52,18 @@ public class NPCAmbientSpeech : MonoBehaviour
     /// Together with <see cref="checkInterval"/>, this controls how often speech starts after the cooldown.
     /// </summary>
     [Tooltip("Chance per check from 0 to 1. Use 0.35 for 35%; a value such as 35 will always pass the random check.")]
-    [SerializeField] private float chancePerCheck = 0.35f;
+    [SerializeField]
+    private float chancePerCheck = 0.35f;
 
     /// <summary>
     /// Time in seconds between distance and chance checks.
     /// The 1 second default keeps the check inexpensive and makes chancePerCheck easy to read as a chance per second.
     /// Shorter intervals check more often and therefore also increase the total chance of speaking over time.
     /// </summary>
-    [Tooltip("Seconds between ambient-speech checks. Shorter intervals increase both check frequency and the total chance over time.")]
-    [SerializeField] private float checkInterval = 1f;
+    [Tooltip(
+        "Seconds between ambient-speech checks. Shorter intervals increase both check frequency and the total chance over time.")]
+    [SerializeField]
+    private float checkInterval = 1f;
 
     /// <summary>
     /// Lines from which one entry is selected at random.
@@ -64,8 +71,10 @@ public class NPCAmbientSpeech : MonoBehaviour
     /// </summary>
     [Header("Lines")]
     [TextArea]
-    [Tooltip("Possible ambient lines. One entry is selected randomly whenever all distance, cooldown and chance checks pass.")]
-    [SerializeField] private string[] ambientLines;
+    [Tooltip(
+        "Possible ambient lines. One entry is selected randomly whenever all distance, cooldown and chance checks pass.")]
+    [SerializeField]
+    private string[] ambientLines;
 
     /// <summary>Absolute Time.time value after which the speech cooldown has finished.</summary>
     private float nextAllowedTime;
@@ -85,6 +94,7 @@ public class NPCAmbientSpeech : MonoBehaviour
         if (npc == null)
             npc = GetComponent<NPCController>();
     }
+
     /// <summary>Prevents ambient speech for the given time.</summary>
     /// <param name="seconds">Length of the pause in seconds.</param>
     public void PauseAmbient(float seconds)

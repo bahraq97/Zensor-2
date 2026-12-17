@@ -9,8 +9,10 @@ namespace Core.camera
     {
         /** The spot the game starts at, use this or startSpotId. */
         [SerializeField] private CameraSpot _startSpot;
+
         /** Id of the spot the game starts at, use this or _startSpot. */
         [SerializeField] private string startSpotId;
+
         /** Used to find the start spot by startSpotId. */
         [SerializeField] private CameraSpotRegistry registry;
 
@@ -33,7 +35,8 @@ namespace Core.camera
         private void Start()
         {
             if (_startSpot != null && !string.IsNullOrWhiteSpace(startSpotId))
-                Debug.LogError($"{nameof(SpotManager)} has both Start Spot and Start Spot Id assigned. Use only one.", this);
+                Debug.LogError($"{nameof(SpotManager)} has both Start Spot and Start Spot Id assigned. Use only one.",
+                    this);
 
             ResolveStartSpot();
 
@@ -124,7 +127,8 @@ namespace Core.camera
 
             if (registry == null)
             {
-                Debug.LogError($"{nameof(SpotManager)} cannot resolve Start Spot Id because registry is missing.", this);
+                Debug.LogError($"{nameof(SpotManager)} cannot resolve Start Spot Id because registry is missing.",
+                    this);
                 return;
             }
 

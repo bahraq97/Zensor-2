@@ -38,7 +38,7 @@ namespace recordPlayer
 
             nextTrackButton?.onClick.AddListener(_player.NextTrack);
             previousTrackButton?.onClick.AddListener(_player.PreviousTrack);
-            BackButton?.onClick.AddListener(() => _selectController?.ExitVinylPlayer()); 
+            BackButton?.onClick.AddListener(() => _selectController?.ExitVinylPlayer());
 
             if (_selectController != null)
                 _selectController.StateChanged += OnStateChanged;
@@ -65,7 +65,8 @@ namespace recordPlayer
             if (_player.CurrentTrackIndex == _lastTrackIndex) return;
 
             _lastTrackIndex = _player.CurrentTrackIndex;
-            trackDisplay.text = $"{_player.CurrentTrackIndex + 1} / {_player.TrackCount}  —  {_player.CurrentTrackName}";
+            trackDisplay.text =
+                $"{_player.CurrentTrackIndex + 1} / {_player.TrackCount}  —  {_player.CurrentTrackName}";
         }
 
         private void SetVisible(bool visible)

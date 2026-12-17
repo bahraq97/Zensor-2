@@ -47,6 +47,7 @@ public class VinylSelectController : MonoBehaviour
 {
     /** @brief Current interaction state, initially BrowsingBox. */
     public VinylState CurrentVinylState { get; private set; } = VinylState.BrowsingBox;
+
     /** @brief Selected record provider, or null when no record is selected. */
     public IVinyl SelectedVinyl { get; private set; }
 
@@ -55,6 +56,7 @@ public class VinylSelectController : MonoBehaviour
      * Selection cleanup order depends on the transition; consumers must tolerate null data.
      */
     public event Action<VinylState, VinylState> StateChanged;
+
     /**
      * The CameraSpot this controller belongs to, used to turn right click look on and off.
      */
@@ -181,7 +183,7 @@ public class VinylSelectController : MonoBehaviour
             CurrentVinylState != VinylState.VinylInfoOpen &&
             CurrentVinylState != VinylState.VinylDraggedOutFocused)
             return false;
-        
+
         this._spot.SetAllowRightClickLook(true);
 
         ChangeState(VinylState.BrowsingBox);

@@ -8,17 +8,22 @@ public class RightClickCameraOrbit : MonoBehaviour
 {
     /** How fast the camera turns when the mouse moves. */
     [SerializeField] private float sensitivity = 0.15f;
+
     /** How far the camera can look up (in degrees, negative is up). */
     [SerializeField] private float minPitch = -40f;
+
     /** How far the camera can look down (in degrees). */
     [SerializeField] private float maxPitch = 70f;
 
     /** Current rotation of the camera. */
     private float pitch;
+
     private float yaw;
     private float roll;
+
     /** Start rotation of the camera, used by ResetLook. */
     private float initialPitch;
+
     private float initialYaw;
     private float initialRoll;
 

@@ -53,10 +53,11 @@ namespace Core.camera
             string startSpotId = spotManager.GetStartSpotId();
             if (string.IsNullOrWhiteSpace(startSpotId))
             {
-                Debug.LogError($"{nameof(ReturnToStartButton)} cannot return because no start spot id was found.", this);
+                Debug.LogError($"{nameof(ReturnToStartButton)} cannot return because no start spot id was found.",
+                    this);
                 return;
             }
-            
+
             VinylSelectController vinylController = FindFirstObjectByType<VinylSelectController>();
             if (vinylController != null)
             {
@@ -67,7 +68,6 @@ namespace Core.camera
             }
 
             transitionManager.PlayRoute(null, startSpotId);
-            
         }
 
         private static bool IsVinylPlayerState(VinylState state)

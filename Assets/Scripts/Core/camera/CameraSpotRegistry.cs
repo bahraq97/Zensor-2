@@ -12,6 +12,7 @@ namespace Core.camera
     {
         /** All registered spots, found by their spot id. */
         private readonly Dictionary<string, CameraSpot> spots = new();
+
         /** All registered route cameras, found by their camera id. */
         private readonly Dictionary<string, CinemachineCamera> cameras = new();
 
@@ -36,7 +37,8 @@ namespace Core.camera
             }
 
             if (spots.TryGetValue(spot.GetSpotId(), out CameraSpot existingSpot) && existingSpot != spot)
-                Debug.LogError($"Duplicate CameraSpot id '{spot.GetSpotId()}' on '{existingSpot.name}' and '{spot.name}'.", this);
+                Debug.LogError(
+                    $"Duplicate CameraSpot id '{spot.GetSpotId()}' on '{existingSpot.name}' and '{spot.name}'.", this);
 
             spots[spot.GetSpotId()] = spot;
         }
@@ -72,7 +74,8 @@ namespace Core.camera
 
             if (!spots.TryGetValue(spotId, out CameraSpot spot))
             {
-                foreach (CameraSpot s in FindObjectsByType<CameraSpot>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                foreach (CameraSpot s in FindObjectsByType<CameraSpot>(FindObjectsInactive.Include,
+                             FindObjectsSortMode.None))
                     RegisterSpot(s);
 
                 spots.TryGetValue(spotId, out spot);
@@ -100,7 +103,8 @@ namespace Core.camera
 
             if (string.IsNullOrWhiteSpace(routeCamera.GetCameraId()))
             {
-                Debug.LogError($"RouteCamera '{routeCamera.name}' has no camera id and cannot be registered.", routeCamera);
+                Debug.LogError($"RouteCamera '{routeCamera.name}' has no camera id and cannot be registered.",
+                    routeCamera);
                 return;
             }
 

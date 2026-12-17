@@ -18,20 +18,28 @@ namespace Core.camera
     {
         /** The camera the raycast starts from. */
         [SerializeField] private Camera targetCamera;
+
         /** Knows the current spot. */
         [SerializeField] private SpotManager spotManager;
+
         /** Used to find the target spots by id. */
         [SerializeField] private CameraSpotRegistry registry;
+
         /** Plays the transition to the clicked spot. */
         [SerializeField] private CameraTransitionManager transitionManager;
+
         /** Used to block navigation while the record player is open. */
         [SerializeField] private VinylSelectController vinylSelectController;
+
         /** Layers of the spot triggers. */
         [SerializeField] private LayerMask spotLayer = ~0;
+
         /** Layers the raycast hits, so walls block the ray. */
         [SerializeField] private LayerMask wallBlockLayer = ~0;
+
         /** How far the raycast reaches (in meters). */
         [SerializeField] private float rayDistance = 100f;
+
         /** Used to block navigation while the photo wall is open. */
         [SerializeField] private FotowandUI fotowandUI;
 
@@ -119,7 +127,8 @@ namespace Core.camera
 
             if (registry == null || spotManager == null || transitionManager == null)
             {
-                Debug.LogError($"{nameof(SpotInputRaycaster)} cannot click because required references are missing.", this);
+                Debug.LogError($"{nameof(SpotInputRaycaster)} cannot click because required references are missing.",
+                    this);
                 return;
             }
 
@@ -134,7 +143,8 @@ namespace Core.camera
 
             if (targetSpot == null || spotManager.IsCurrentSpot(targetSpot))
             {
-                Debug.LogWarning($"Clicked route target '{targetSpotId}' was not found or is already current.", currentHoveredTrigger);
+                Debug.LogWarning($"Clicked route target '{targetSpotId}' was not found or is already current.",
+                    currentHoveredTrigger);
                 return;
             }
 
@@ -195,7 +205,9 @@ namespace Core.camera
         {
             if (currentHoveredTrigger == null || spotManager == null)
             {
-                Debug.LogError($"{nameof(SpotInputRaycaster)} cannot get route because current trigger or SpotManager is missing.", this);
+                Debug.LogError(
+                    $"{nameof(SpotInputRaycaster)} cannot get route because current trigger or SpotManager is missing.",
+                    this);
                 return null;
             }
 
@@ -230,7 +242,4 @@ namespace Core.camera
             return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
         }
     }
-
-    
-
 }
