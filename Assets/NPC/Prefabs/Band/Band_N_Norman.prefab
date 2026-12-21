@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8817743170960755590}
   - component: {fileID: 4724866560718208551}
+  - component: {fileID: 6182173116653060438}
   m_Layer: 0
   m_Name: Band_N_Norman
   m_TagString: Untagged
@@ -116,7 +117,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -2442636655555998630, guid: 0b1cdceb72844ab8bec6ebefc3b2843e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3179026866826654231}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0b1cdceb72844ab8bec6ebefc3b2843e, type: 3}
 --- !u!4 &1429577694220174535 stripped
@@ -124,3 +128,222 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0b1cdceb72844ab8bec6ebefc3b2843e, type: 3}
   m_PrefabInstance: {fileID: 1467144523752514348}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &5352065041716817782 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -2442636655555998630, guid: 0b1cdceb72844ab8bec6ebefc3b2843e, type: 3}
+  m_PrefabInstance: {fileID: 1467144523752514348}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3157928802590763299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3179026866826654231}
+  m_Layer: 0
+  m_Name: GuitarMount
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3179026866826654231
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3157928802590763299}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.1639746, y: 0.7278364, z: 0.6596608, w: 0.0906324}
+  m_LocalPosition: {x: 0.2946487, y: 0.2343068, z: -0.1331873}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5360120343304014578}
+  - {fileID: 7891465801701571300}
+  - {fileID: 1744769018740428543}
+  m_Father: {fileID: 5352065041716817782}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &7915386986282127025
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3179026866826654231}
+    m_Modifications:
+    - target: {fileID: 2657281316701903224, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_Name
+      value: Band_Prop_Guitar
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.71
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+--- !u!4 &5360120343304014578 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2863132175856010307, guid: 10ad46f4daaf712458871cd14ad58de5, type: 3}
+  m_PrefabInstance: {fileID: 7915386986282127025}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6420523093963937915
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7891465801701571300}
+  m_Layer: 0
+  m_Name: LeftHandTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7891465801701571300
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6420523093963937915}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.3954555, y: -0.4190027, z: 0.6571637, w: -0.4859913}
+  m_LocalPosition: {x: -0.0468325, y: 0.4029537, z: -0.0624496}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3179026866826654231}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2402527524771513795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1744769018740428543}
+  m_Layer: 0
+  m_Name: RightHandTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1744769018740428543
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2402527524771513795}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7552429, y: -0.3045722, z: 0.2439771, w: -0.526611}
+  m_LocalPosition: {x: 0.11, y: -0.07, z: 0.075}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3179026866826654231}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6182173116653060438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2764880623617133723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d447c822bb572fb811d028dae1305ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BandMusicianPose
+  animator: {fileID: 0}
+  leftHand:
+    target: {fileID: 7891465801701571300}
+    elbowDirection: {x: -0.45, y: -1, z: -0.25}
+    playMovement: {x: 0, y: 0.025, z: 0}
+    fingerRotations:
+    - {x: 0.529568, y: -0.4519454, z: -0.153486, w: 0.7012455}
+    - {x: 0, y: 0, z: -0.4303143, w: 0.9026791}
+    - {x: 0, y: 0, z: -0.3620294, w: 0.9321667}
+    - {x: -0.0346796, y: -0.0451688, z: -0.2697725, w: 0.9612387}
+    - {x: -0.0767927, y: -0.1397743, z: -0.5677002, w: 0.8076401}
+    - {x: -0.0122363, y: -0.0299649, z: -0.120345, w: 0.9922043}
+    - {x: -0.1898014, y: -0.0185888, z: -0.5260621, w: 0.8287874}
+    - {x: -0.0487921, y: 0.0004218, z: -0.4323338, w: 0.9003925}
+    - {x: -0.0440585, y: -0.0065952, z: -0.4227271, w: 0.9051614}
+    - {x: -0.1956876, y: -0.0247862, z: -0.5448826, w: 0.8149816}
+    - {x: -0.0387567, y: 0.0015049, z: -0.3202436, w: 0.9465409}
+    - {x: -0.0526782, y: -0.0018927, z: -0.3940308, w: 0.9175844}
+    - {x: -0.2352166, y: 0.037631, z: -0.3810907, w: 0.8933235}
+    - {x: -0.0630437, y: 0.085223, z: -0.5667059, w: 0.8170722}
+    - {x: -0, y: 0, z: -0.0249511, w: 0.9996887}
+  rightHand:
+    target: {fileID: 1744769018740428543}
+    elbowDirection: {x: 0.75, y: -0.55, z: -0.75}
+    playMovement: {x: 0.045, y: 0.01, z: 0}
+    fingerRotations:
+    - {x: -0.6041572, y: 0.2702955, z: -0.0380286, w: 0.7486576}
+    - {x: 0, y: 0, z: -0.1126518, w: 0.9936345}
+    - {x: 0, y: 0, z: -0.1068584, w: 0.9942742}
+    - {x: 0.0480761, y: 0.0612706, z: -0.3328004, w: 0.9397758}
+    - {x: 0.0485424, y: 0.0883539, z: -0.3965896, w: 0.9124439}
+    - {x: 0.0263331, y: 0.0644856, z: -0.2343987, w: 0.9696419}
+    - {x: 0.1723204, y: -0.0010972, z: -0.3746366, w: 0.9110169}
+    - {x: 0.0424048, y: -0.0003674, z: -0.385042, w: 0.9219243}
+    - {x: 0.0289779, y: 0.0043371, z: -0.3102685, w: 0.9501973}
+    - {x: 0.1803067, y: 0.0077045, z: -0.4110276, w: 0.8935807}
+    - {x: 0.0457773, y: -0.0017784, z: -0.3688357, w: 0.9283649}
+    - {x: 0.0316333, y: 0.001136, z: -0.2470949, w: 0.9684741}
+    - {x: 0.2426926, y: -0.0311397, z: -0.4890799, w: 0.8372165}
+    - {x: 0.0367048, y: -0.0496186, z: -0.339868, w: 0.9384458}
+    - {x: 0.0269241, y: -0.0330707, z: -0.2451148, w: 0.9685557}
+  instrumentMount: {fileID: 3179026866826654231}
+  playingMountOffset: {x: 0.01, y: 0, z: 0.02}
+  idleSpineTilt: 0
