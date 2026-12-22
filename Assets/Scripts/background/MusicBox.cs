@@ -16,7 +16,9 @@ public class MusicBox : MonoBehaviour
     void Awake() => src = GetComponent<AudioSource>();
 
     /** Registers with the background::BackGroundMusicManager::Register. */
-    void OnEnable()  => BackGroundMusicManager.Instance?.Register(src);
+    void OnEnable() => BackGroundMusicManager.Instance?.Register(src);
+
+    void Start() => BackGroundMusicManager.Instance?.Register(src);
 
     /** Removes this from the background::BackGroundMusicManager::Unregister. */
     void OnDisable() => BackGroundMusicManager.Instance?.Unregister(src);
