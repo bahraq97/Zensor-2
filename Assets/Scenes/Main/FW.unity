@@ -1157,10 +1157,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &100032964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1243,10 +1240,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &105975142 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8775895158290664500, guid: 008b9671cdeb7a9458a42b4dc3b33b9a, type: 3}
@@ -1512,10 +1506,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &155512966
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1830,10 +1821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &213848693
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2019,10 +2007,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &215181080
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2192,10 +2177,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &234747753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2517,10 +2499,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &264142529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2759,10 +2738,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &267786133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3416,10 +3392,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &320004546
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4812,10 +4785,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &436960903
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5272,10 +5242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &515021189 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3138596867060945965, guid: d182e7ae106fc574faa8e1d331fe126d, type: 3}
@@ -5451,10 +5418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!1 &539604535
 GameObject:
   m_ObjectHideFlags: 0
@@ -6019,10 +5983,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &589587683 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1023991341188436326, guid: d4470b65e876d1b44a846dfc58b51e2e, type: 3}
@@ -6185,10 +6146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &604011527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6785,10 +6743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &650939888
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6841,10 +6796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &669156130 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8702265778652347639, guid: b985c9d4776c7864ba87684adff25f69, type: 3}
@@ -7194,10 +7146,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &705682102
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7700,10 +7649,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 1
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &756125677 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1177273800902423446, guid: 6064ea1bc29927f43af802c2aa36ee82, type: 3}
@@ -8123,10 +8069,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &831516293 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7191240314845711696, guid: 2ca113819d35cc14594b9adfeec53bdd, type: 3}
@@ -8303,10 +8246,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &892074546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8450,10 +8390,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &930991221 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2041487910373221060, guid: 2d9053d9775a9a2438fcdb2e9ee24116, type: 3}
@@ -8863,10 +8800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &943451194
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -9289,10 +9223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &971561073
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10145,10 +10076,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &1039385073
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10434,10 +10362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &1083907110 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2251792128283610495, guid: e220c1c942f447d4080a17a255b98d22, type: 3}
@@ -10871,10 +10796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &1133907472
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11197,10 +11119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &1198855044 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 9190198502479279270, guid: 2d8574213e2b1574cb6981032c615675, type: 3}
@@ -11373,10 +11292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &1212225553
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11408,10 +11324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &1214500818 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7292278359762128392, guid: c910e513605ea6a419ab846caf3f2389, type: 3}
@@ -11580,10 +11493,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &1223332198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11789,10 +11699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!1001 &1234734596
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12195,10 +12102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &1275755149
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12520,10 +12424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &1308681921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13027,10 +12928,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!64 &1344901484
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -13180,10 +13078,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &1350009852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13684,10 +13579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &1374611913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14630,10 +14522,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!64 &1430322630
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -14971,7 +14860,7 @@ Transform:
   m_GameObject: {fileID: 1461944821}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.197, y: 3.97, z: -3.99}
+  m_LocalPosition: {x: -1.3270001, y: 3.97, z: -3.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -15727,10 +15616,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!1 &1614596633
 GameObject:
   m_ObjectHideFlags: 0
@@ -15972,10 +15858,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &1616325971
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16028,10 +15911,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!224 &1627157414 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7531730884048025773, guid: 7543ece12bf5c7e49915f1b7010c22b1, type: 3}
@@ -17260,10 +17140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &1825121882
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18594,10 +18471,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!65 &1944823807
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -19528,10 +19402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e1f26f5b2499bb4f86df494038d64c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction.util.ColorReveal.ColorRevealToggle
-  startGrayscale: 1
   includeChildRenderers: 0
-  includeInactiveChildren: 1
-  stayColored: 0
 --- !u!114 &2042729374
 MonoBehaviour:
   m_ObjectHideFlags: 0
