@@ -1,0 +1,50 @@
+{
+  "titel": "Din A Testbild - Abfall (Zensor XR Edit)",
+  "dauer": 338.0,
+  "einheit": "Sekunden",
+  "instrumente": [
+    {
+      "instrument": "schlagzeug",
+      "abschnitte": [
+        { "zeit": "00:00-01:26", "start": 0.3, "ende": 86.4 },
+        { "zeit": "01:33-04:38", "start": 93.1, "ende": 278.0 },
+        { "zeit": "04:56-05:35", "start": 296.1, "ende": 335.0 }
+      ]
+    },
+    {
+      "instrument": "bass",
+      "abschnitte": [
+        { "zeit": "00:04-01:27", "start": 4.2, "ende": 86.6 },
+        { "zeit": "01:28-01:28", "start": 87.5, "ende": 88.3 },
+        { "zeit": "01:29-01:30", "start": 89.3, "ende": 90.0 },
+        { "zeit": "01:31-04:38", "start": 91.0, "ende": 278.0 },
+        { "zeit": "04:56-05:29", "start": 296.1, "ende": 329.3 }
+      ]
+    },
+    {
+      "instrument": "gitarre_synth",
+      "abschnitte": [
+        { "zeit": "00:04-01:27", "start": 4.2, "ende": 86.5 },
+        { "zeit": "01:33-04:38", "start": 93.1, "ende": 278.0 },
+        { "zeit": "04:56-05:35", "start": 296.1, "ende": 335.0 }
+      ]
+    },
+    {
+      "instrument": "gesang",
+      "abschnitte": [
+        { "zeit": "00:13-00:28", "start": 13.1, "ende": 28.1 },
+        { "zeit": "00:32-00:51", "start": 32.0, "ende": 50.9 },
+        { "zeit": "00:54-01:26", "start": 53.7, "ende": 86.4 },
+        { "zeit": "01:35-01:50", "start": 95.0, "ende": 109.7 },
+        { "zeit": "01:52-02:02", "start": 112.4, "ende": 122.0 },
+        { "zeit": "02:04-02:05", "start": 123.5, "ende": 124.8 },
+        { "zeit": "02:09-02:51", "start": 128.8, "ende": 170.9 },
+        { "zeit": "03:00-03:09", "start": 180.0, "ende": 188.8 },
+        { "zeit": "03:12-03:17", "start": 191.6, "ende": 197.4 },
+        { "zeit": "03:47-04:05", "start": 226.8, "ende": 245.1 },
+        { "zeit": "04:15-05:02", "start": 255.3, "ende": 301.7 },
+        { "zeit": "05:07-05:24", "start": 307.3, "ende": 323.7 }
+      ]
+    }
+  ]
+}

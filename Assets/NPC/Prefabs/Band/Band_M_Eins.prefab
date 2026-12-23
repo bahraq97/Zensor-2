@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6231113906227310645}
   - component: {fileID: 1884089775676204407}
   - component: {fileID: 2728046211255957841}
+  - component: {fileID: 4128838007376071344}
   m_Layer: 0
   m_Name: Band_M_Eins
   m_TagString: Untagged
@@ -236,3 +237,24 @@ MonoBehaviour:
   instrumentMount: {fileID: 0}
   playingMountOffset: {x: 0, y: 0, z: 0}
   idleSpineTilt: 0
+  grooveBeats: 2
+  grooveBounce: 0.022
+  grooveNod: 7
+  grooveLean: 2
+  grooveSway: 2.5
+--- !u!114 &4128838007376071344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4339846958158107692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b89000fa55856475be95f399369ae53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BandMusician
+  animator: {fileID: 0}
+  instrument: gesang
+  beatsPerLoop: 32
+  beatOffset: 0

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8817743170960755590}
   - component: {fileID: 4724866560718208551}
   - component: {fileID: 6182173116653060438}
+  - component: {fileID: 1638447673986877065}
   m_Layer: 0
   m_Name: Band_N_Norman
   m_TagString: Untagged
@@ -347,3 +348,24 @@ MonoBehaviour:
   instrumentMount: {fileID: 3179026866826654231}
   playingMountOffset: {x: 0.01, y: 0, z: 0.02}
   idleSpineTilt: 0
+  grooveBeats: 2
+  grooveBounce: 0.018
+  grooveNod: 9
+  grooveLean: 2.5
+  grooveSway: 1.8
+--- !u!114 &1638447673986877065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2764880623617133723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b89000fa55856475be95f399369ae53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BandMusician
+  animator: {fileID: 0}
+  instrument: gitarre_synth
+  beatsPerLoop: 8
+  beatOffset: 0.3
